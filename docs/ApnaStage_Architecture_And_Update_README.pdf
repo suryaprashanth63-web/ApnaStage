@@ -1,0 +1,489 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 8673 >>
+stream
+q
+0.043 0.043 0.055 rg
+46.00 690.00 503.00 104.00 re
+f
+Q
+q
+0.898 0.604 0.235 rg
+46.00 690.00 5.00 104.00 re
+f
+Q
+q BT /F2 8.5 Tf 0.898 0.604 0.235 rg 1 0 0 1 64.00 774.00 Tm (APNASTAGE * DEVELOPER & AI HANDOVER README) Tj ET Q
+q BT /F2 16.5 Tf 0.960 0.960 0.970 rg 1 0 0 1 64.00 754.00 Tm (Architecture, Features Audit, Database Schemas &) Tj ET Q
+q BT /F2 16.5 Tf 0.960 0.960 0.970 rg 1 0 0 1 64.00 734.00 Tm (Future Edit Guide) Tj ET Q
+q BT /F1 9.5 Tf 0.710 0.710 0.760 rg 1 0 0 1 64.00 712.00 Tm (Upload this PDF to any AI assistant or developer before requesting future edits or updates --) Tj ET Q
+q BT /F1 9.5 Tf 0.710 0.710 0.760 rg 1 0 0 1 64.00 699.00 Tm (even after APK build or Play Store release.) Tj ET Q
+q
+1.000 0.984 0.922 rg
+0.880 0.850 0.780 RG 0.60 w
+46.00 607.00 503.00 69.00 re
+B
+Q
+q
+0.898 0.604 0.235 rg
+46.00 607.00 4.00 69.00 re
+f
+Q
+q BT /F2 9.6 Tf 0.043 0.043 0.055 rg 1 0 0 1 59.00 660.00 Tm (Quick Brief for Any AI / Developer Reading This PDF) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 646.00 Tm (This project is ApnaStage \(workspace root: e:\\App\), an Expo SDK 58 / React Native + Supabase mobile app) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 633.00 Tm (combining a Gully Boy style 4-stage artist rise \(Street Raw Drop -> Co-Signed -> Crew & Studio -> Main) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 620.00 Tm (Stage\) with Playo-style nearby open jams & beatbox circles plus direct gig booking negotiation chat.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 591.00 Tm (1. Stack, Versions & Rules) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 586.00 m 549.00 586.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 549.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 558.00 Tm (Layer) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 177.75 558.00 Tm (Exact Package / Config) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 515.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 536.00 Tm (Core Framework) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 171.75 549.00 m 171.75 515.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 536.00 Tm (expo@~58.1.0, react@19.3.0, react-native@0.88.1, expo-router@~58.0.33,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 524.00 Tm (typescript@~6.0.3) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 481.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 502.00 Tm (Backend & Storage) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 171.75 515.00 m 171.75 481.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 502.00 Tm (@supabase/supabase-js@^2.120.0,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 490.00 Tm (@react-native-async-storage/async-storage@2.2.0) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 447.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 468.00 Tm (Audio & Media) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 171.75 481.00 m 171.75 447.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 468.00 Tm (expo-audio@~58.0.12 \(recording + AudioPlayer\), expo-document-picker@~58.0.5,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 456.00 Tm (expo-file-system@~58.0.15, expo-image-picker@~58.0.10, expo-linking@~58.0.17) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 389.00 503.00 58.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 434.00 Tm (Critical Project Rules) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 171.75 447.00 m 171.75 389.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 434.00 Tm (Follow AGENTS.md: Never create/edit ios/ or android/ folders manually \(Continuous) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 422.00 Tm (Native Generation\). Always install Expo deps via 'npx expo install <pkg>'. Do NOT) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 410.00 Tm (run 'npm install eslint' directly with React 19.3.0 due to upstream react-dom peer) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 177.75 398.00 Tm (mismatch; verify with 'npx tsc --noEmit' and 'npx expo export --platform android'.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 373.00 Tm (2. Visual Identity & Theme Tokens \(src/theme/colors.ts\)) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 368.00 m 549.00 368.00 l S Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 353.00 Tm (The app uses the Obsidian & Burnished Stage Gold palette \(neutral Apple/YouTube-style dark charcoal) Tj ET Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 339.50 Tm (surfaces + warm copper-gold accent\). Never reintroduce neon radium green \(#D4FF00\).) Tj ET Q
+q
+0.086 0.086 0.106 rg
+46.00 300.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 309.00 Tm (Token Name) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 192.84 309.00 Tm (Hex Value) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 343.74 309.00 Tm (Role Across UI) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 254.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 287.00 Tm (background / black) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 300.00 m 186.84 254.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 287.00 Tm (#0B0B0E) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 337.74 300.00 m 337.74 254.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 287.00 Tm (Main screen canvas, adaptive icon) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 275.00 Tm (background, text/icon color on bright gold) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 263.00 Tm (buttons) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 220.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 241.00 Tm (surface / elevated / tile) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 254.00 m 186.84 220.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 241.00 Tm (#16161B / #222229 / #2B2B34) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 337.74 254.00 m 337.74 220.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 241.00 Tm (Cards, tab bar, bottom sheets, MiniPlayerBar,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 229.00 Tm (secondary chips) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 186.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 207.00 Tm (primary / bieber / accent) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 220.00 m 186.84 186.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 207.00 Tm (#E59A3C \(light #F3B768, dark) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 195.00 Tm (#B87320\)) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 337.74 220.00 m 337.74 186.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 207.00 Tm (Primary CTA buttons, active tab tint, active) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 195.00 Tm (star badge, focus outlines) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 152.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 173.00 Tm (textBright / text /) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 161.00 Tm (textMuted) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 186.00 m 186.84 152.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 173.00 Tm (#F5F5F7 / #E5E5EA / #8E8E98) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 337.74 186.00 m 337.74 152.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 173.00 Tm (Headlines, body copy, subtle subtitles;) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 343.74 161.00 Tm (border/graphite: #2C2C35) Tj ET Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 142.00 Tm (Logo & Avatars: App logo uses Freestyle Option A \(S + mic + star\) in assets/logo-mark.png,) Tj ET Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 128.50 Tm (assets/icon.png, and adaptive icon files. Demo artist profiles use music/gear element photos from) Tj ET Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 115.00 Tm (src/theme/media.ts \(getArtistElementImage\(\)\) so no fake stock human portraits appear; real signed-up) Tj ET Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 101.50 Tm (users keep their own uploaded avatar_url.) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Technical Architecture, Database & Post-APK Update README) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 1 of 3) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 10212 >>
+stream
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 788.00 Tm (3. Directory & File Map) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 783.00 m 549.00 783.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 746.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 755.00 Tm (Path) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 233.08 755.00 Tm (Responsibility) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 712.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 733.00 Tm (src/app/_layout.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 746.00 m 227.08 712.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 733.00 Tm (Root Stack, auth/guest redirect guard, splash loader with) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 721.00 Tm (logo-mark.png, AuthProvider + PlayerProvider) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 678.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 699.00 Tm (src/app/\(auth\)/index.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 712.00 m 227.08 678.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 699.00 Tm (Sign In / Sign Up for 3 roles \(artist, mentor, organizer\) + Guest) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 687.00 Tm (explore mode) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 644.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 665.00 Tm (src/app/\(tabs\)/_layout.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 678.00 m 227.08 644.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 665.00 Tm (5 tabs: Home, Stages, Activity, Alerts \(unread badge\), Journey \(user) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 653.00 Tm (avatar circle + gold star badge\) + MiniPlayerBar) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 610.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 631.00 Tm (src/app/\(tabs\)/index.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 644.00 m 227.08 610.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 631.00 Tm (Gully Feed \(For You, Jams, Drops, Artists, Crews\), city/vibe/search) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 619.00 Tm (filters, Host Jam, Post Drop, Create Crew, Hype & Comments) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 576.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 597.00 Tm (src/app/\(tabs\)/stages.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 610.00 m 227.08 576.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 597.00 Tm (Stage & Studio Chances, Jam Pads/Studios, Pitch modal, Host Chance &) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 585.00 Tm (Host Jam at Venue modals) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 554.00 503.00 22.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 563.00 Tm (src/app/\(tabs\)/bookings.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 576.00 m 227.08 554.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 563.00 Tm (Activity screen: Bookings list, My Jams, and Stage Pitches) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 532.00 503.00 22.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 541.00 Tm (src/app/\(tabs\)/alerts.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 554.00 m 227.08 532.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 541.00 Tm (Notifications inbox with read tracking and deep link to booking detail) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 474.00 503.00 58.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 519.00 Tm (src/app/\(tabs\)/studio.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 532.00 m 227.08 474.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 519.00 Tm (Journey tab: 4-Stage Ladder, top tappable Profile Picture uploader \(all) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 507.00 Tm (3 roles\), Artist/Organizer profile form, live AudioRecorderBox, song) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 495.00 Tm (picker, stage photo upload, optional-title YouTube/SoundCloud links,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 483.00 Tm (active playback & View Showcase button) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 428.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 461.00 Tm (src/app/artist/[id].tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 474.00 m 227.08 428.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 461.00 Tm (Public Artist Showcase: profile art, 4-stage ladder, Mentor Co-Sign) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 449.00 Tm (modal, BookingRequestModal, playable audio tracks, clickable external) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 437.00 Tm (links, plus mounted MiniPlayerBar) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 394.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 415.00 Tm (src/app/jam/[id].tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 428.00 m 227.08 394.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 415.00 Tm (Open Jam detail: spot dots, session details, participants list,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 403.00 Tm (Grab/Leave spot toggle) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 360.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 381.00 Tm (src/app/booking/[id].tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 394.00 m 227.08 360.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 381.00 Tm (Realtime booking chat \(Supabase Realtime on booking_messages &) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 369.00 Tm (bookings\), counter-offer input, Confirm/Decline/Lock/Cancel) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 326.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 347.00 Tm (src/context/AuthContext.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 360.00 m 227.08 326.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 347.00 Tm (Auth session, auto-creates profiles & artists row for artist/mentor,) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 335.00 Tm (computes 4-stage journey & unread count) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 280.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 313.00 Tm (src/context/PlayerContext.tsx) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 326.00 m 227.08 280.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 313.00 Tm (Global expo-audio controller: playbackStatusUpdate listener, speaker) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 301.00 Tm (mode, end-of-track seekTo\(0\) reset, File.downloadFileAsync cache) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 289.00 Tm (fallback, expanded DropPlayerModal state) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 234.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 267.00 Tm (src/components/AudioRecorderBox.ts) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 255.00 Tm (x) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 280.00 m 227.08 234.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 267.00 Tm (Live mic recording + Pick Song File \(uses copyToCacheDirectory: false) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 255.00 Tm (on Android so SAF content:// URIs avoid Expo Go scoped cache read) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 243.00 Tm (permission error\)) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 200.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 221.00 Tm (src/services/stageService.ts) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 234.00 m 227.08 200.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 221.00 Tm (All Supabase queries & storage uploads \(readLocalUriAsArrayBuffer with) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 209.00 Tm (File.bytes + XHR fallback for audio; base64 decode for images\)) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 166.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 187.00 Tm (src/data/demoArtists.ts) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 227.08 200.00 m 227.08 166.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 187.00 Tm (Offline demo fallback data when .env is missing; demo artists use) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 233.08 175.00 Tm (gear/stage photos \(no human headshots\)) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 150.00 Tm (4. Supabase Database Schemas \(Run SQL Files in Order\)) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 145.00 m 549.00 145.00 l S Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 130.00 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 130.00 Tm (1. supabase/schema.sql: Base tables \(profiles, artists, artist_media, bookings, booking_messages,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 116.50 Tm (notifications\), RLS policies, new-user trigger, and public Storage bucket 'stageconnect-media'.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 101.00 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 101.00 Tm (2. supabase/schema_v2.sql: Adds mentor role, raw_drops, drop_hypes + hypes trigger, drop_comments,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 87.50 Tm (co_signs, crews, crew_members, jams, jam_participants + spot sync trigger, venues, stage_chances,) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Technical Architecture, Database & Post-APK Update README) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 2 of 3) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 7526 >>
+stream
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 794.00 Tm (stage_applications + starter seed rows.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 778.50 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 778.50 Tm (3. supabase/schema_v3.sql: Adds Beatbox jam/drop/battle types & cover_url columns.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 763.00 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 763.00 Tm (4. supabase/schema_v4.sql: Assigns distinct non-repeating photos across seeded Jams, Raw Drops,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 749.50 Tm (Stage Chances, Crews, and Venues.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 734.00 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 734.00 Tm (5. supabase/schema_v5.sql: Replaces demo artist stock face avatars \(where is_demo = true and user_id) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 720.50 Tm (is null\) with music/gear elements while leaving signed-up user profiles untouched.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 695.00 Tm (5. Current Functionality Status & Important Notes) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 690.00 m 549.00 690.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 653.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 662.00 Tm (Feature) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 192.84 662.00 Tm (Status & Technical Notes) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 619.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 640.00 Tm (Auth & Profile Photo) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 653.00 m 186.84 619.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 640.00 Tm (Implemented & compiled. All 3 roles can upload/change profile avatar directly) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 628.00 Tm (from the top of Journey \(updates both profiles & artists\).) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 573.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 606.00 Tm (Audio Upload \(Pick Song /) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 594.00 Tm (Mic\)) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 619.00 m 186.84 573.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 606.00 Tm (Fixed & compiled. Skips unscoped DocumentPicker cache copy on Android, reads) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 594.00 Tm (SAF content:// bytes cleanly, preserves extensions \(.mp3/.m4a/.wav/.aac/.ogg\),) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 582.00 Tm (and uploads ArrayBuffer to Supabase Storage.) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 515.00 503.00 58.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 560.00 Tm (Audio Playback & External) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 548.00 Tm (URLs) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 573.00 m 186.84 515.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 560.00 Tm (Fixed & compiled. MiniPlayerBar renders on both Tabs and Artist Showcase.) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 548.00 Tm (External URLs \(YouTube/SoundCloud\) normalize https:// and open via) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 536.00 Tm (Linking.openURL. Audio URLs stream via expo-audio with cache fallback and error) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 524.00 Tm (alerts.) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 481.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 502.00 Tm (Direct Bookings & Chat) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 515.00 m 186.84 481.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 502.00 Tm (Implemented & compiled. Live two-way Artist Confirm/Decline works between two) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 490.00 Tm (real signed-up accounts; demo artists have user_id = null.) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 435.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 468.00 Tm (Notifications RLS Caveat) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 186.84 481.00 m 186.84 435.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 468.00 Tm (Booking notifications \(booking_id present\) pass schema.sql RLS. Cross-user alerts) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 456.00 Tm (when booking_id is null \(Co-Sign, Join Jam, Pitch\) are skipped by schema.sql's) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 192.84 444.00 Tm (insert policy without blocking the underlying action.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 419.00 Tm (6. Workflow for Future Edits \(After APK / Play Store Release\)) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 414.00 m 549.00 414.00 l S Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 399.00 Tm (1.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 399.00 Tm (How future AI / developers understand the app: Share this README PDF plus the workspace folder) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 385.50 Tm (\(e:\\App\). Every route, Supabase table, theme color, audio workaround, and build command is documented) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 372.00 Tm (here so work resumes without guesswork.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 356.50 Tm (2.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 356.50 Tm (How client vs developer Expo ID works: Check 'npx eas-cli@latest whoami'. Before final client builds,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 343.00 Tm (ensure app.json uses the client's Expo owner / projectId \('npx eas-cli@latest login' -> 'npx) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 329.50 Tm (eas-cli@latest init'\) and client Supabase keys in EAS Environment Variables.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 314.00 Tm (3.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 314.00 Tm (Shipping an edit after release: For UI/TS edits only \(when expo-updates is installed\): run 'npx tsc) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 300.50 Tm (--noEmit' then 'npx eas-cli@latest update --branch production'. For native config, icon, or new library) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 287.00 Tm (edits: increment 'version' + 'android.versionCode' in app.json, run 'npx eas-cli@latest build -p android) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 273.50 Tm (--profile production', and upload the .aab to Google Play Console.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 258.00 Tm (4.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 258.00 Tm (Local verification commands: Always run 'npx tsc --noEmit' \(must exit 0\) and 'npx expo export) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 244.50 Tm (--platform android --output-dir .expo-export-check' \(delete .expo-export-check afterward\).) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Technical Architecture, Database & Post-APK Update README) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 3 of 3) Tj ET Q
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000422 00000 n 
+0000000568 00000 n 
+0000009293 00000 n 
+0000009439 00000 n 
+0000019704 00000 n 
+0000019852 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+27431
+%%EOF

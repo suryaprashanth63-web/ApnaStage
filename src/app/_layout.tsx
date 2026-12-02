@@ -1,0 +1,105 @@
+import { Stack, useRouter, useSegments } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { PlayerProvider } from '@/context/PlayerContext';
+import { Colors } from '@/theme/colors';
+
+function RootNavigator() {
+  const { session, guestMode, loading } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (loading) return;
+    const inAuthGroup = segments[0] === '(auth)';
+    const isAllowed = Boolean(session) || guestMode;
+
+    if (!isAllowed && !inAuthGroup) {
+      router.replace('/(auth)');
+    } else if (isAllowed && inAuthGroup) {
+      router.replace('/(tabs)');
+    }
+  }, [session, guestMode, loading, segments, router]);
+
+  if (loading) {
+    return (
+      <View style={styles.loader}>
+        <Image
+          source={require('../../assets/logo-mark.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+        <Text style={styles.brand}>ApnaStage</Text>
+        <Text style={styles.tagline}>Street Cypher to Main Stage</Text>
+        <ActivityIndicator size="large" color={Colors.primary} style={{ marginTop: 18 }} />
+      </View>
+    );
+  }
+
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: Colors.background },
+        headerTintColor: Colors.ghost,
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: Colors.background },
+      }}
+    >
+      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="artist/[id]"
+        options={{ title: 'Artist & Journey', headerBackTitle: 'Back' }}
+      />
+      <Stack.Screen
+        name="jam/[id]"
+        options={{ title: 'Jam Session', headerBackTitle: 'Back' }}
+      />
+      <Stack.Screen
+        name="booking/[id]"
+        options={{ title: 'Booking & Negotiation', headerBackTitle: 'Back' }}
+      />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <AuthProvider>
+        <PlayerProvider>
+          <StatusBar style="light" />
+          <RootNavigator />
+        </PlayerProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  loader: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logo: {
+    width: 124,
+    height: 124,
+    marginBottom: 14,
+  },
+  brand: {
+    color: Colors.ghost,
+    fontSize: 32,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  tagline: {
+    color: Colors.mauve,
+    fontSize: 13,
+    marginTop: 4,
+  },
+});

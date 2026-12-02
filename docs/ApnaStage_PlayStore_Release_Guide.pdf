@@ -1,0 +1,345 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 8287 >>
+stream
+q
+0.043 0.043 0.055 rg
+46.00 703.00 503.00 91.00 re
+f
+Q
+q
+0.898 0.604 0.235 rg
+46.00 703.00 5.00 91.00 re
+f
+Q
+q BT /F2 8.5 Tf 0.898 0.604 0.235 rg 1 0 0 1 64.00 774.00 Tm (APNASTAGE * DEPLOYMENT & PLAY STORE MANUAL) Tj ET Q
+q BT /F2 16.5 Tf 0.960 0.960 0.970 rg 1 0 0 1 64.00 754.00 Tm (Android APK Build, Client Account Ownership &) Tj ET Q
+q BT /F2 16.5 Tf 0.960 0.960 0.970 rg 1 0 0 1 64.00 734.00 Tm (Google Play Store Release Guide) Tj ET Q
+q BT /F1 9.5 Tf 0.710 0.710 0.760 rg 1 0 0 1 64.00 712.00 Tm (Complete start-to-finish guide for Expo SDK 58 \(apnastage\) + Supabase) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 683.00 Tm (1. Quick Answers Before You Build) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 678.00 m 549.00 678.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 641.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 650.00 Tm (Question) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 212.96 650.00 Tm (Answer) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 595.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 628.00 Tm (How long does building an APK) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 616.00 Tm (take?) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 206.96 641.00 m 206.96 595.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 628.00 Tm (Using Expo EAS Cloud \(eas build\): roughly 10 to 20 minutes on the free tier) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 616.00 Tm (\(depends on build queue + Android Gradle compile\), or ~5 to 10 minutes on) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 604.00 Tm (paid priority runners.) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 549.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 582.00 Tm (APK vs AAB -- which format do) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 570.00 Tm (I need?) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 206.96 595.00 m 206.96 549.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 582.00 Tm (Preview .apk: for sharing and installing directly on Android phones during) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 570.00 Tm (testing. Production .aab \(Android App Bundle\): mandatory format required) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 558.00 Tm (for uploading to Google Play Console.) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 503.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 536.00 Tm (Is local expo export or Expo) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 524.00 Tm (Go a Play Store release?) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 206.96 549.00 m 206.96 503.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 536.00 Tm (No. Running npx expo start or npx expo export only tests bundling locally) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 524.00 Tm (inside e:\\App. Nothing is released to users or Google Play unless you run) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 512.00 Tm (eas build / eas submit / eas update.) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 445.00 503.00 58.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 490.00 Tm (Can I build under my Expo ID) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 478.00 Tm (for a client app?) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 206.96 503.00 m 206.96 445.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 490.00 Tm (A preview .apk built under your ID works fine for client phone testing. For) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 478.00 Tm (Google Play production release, bind the project to the client's Expo) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 466.00 Tm (account/organization \(or back up and transfer the Android Keystore\) as) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 212.96 454.00 Tm (explained in Section 2.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 429.00 Tm (2. Client Ownership: Your ID vs Client's ID) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 424.00 m 549.00 424.00 l S Q
+q BT /F1 9.8 Tf 0.120 0.120 0.140 rg 1 0 0 1 46.00 409.00 Tm (When building an app for a client with Expo + Supabase, four separate accounts/identifiers matter:) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 391.50 Tm (1.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 391.50 Tm (Expo / EAS Account: Controls extra.eas.projectId in app.json, cloud build history, OTA updates, and) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 378.00 Tm (the Android Signing Keystore.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 362.50 Tm (2.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 362.50 Tm (Google Play Console Account \($25 one-time\): Owned by the client/business. Holds the app store listing,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 349.00 Tm (testers, reviews, and live releases.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 333.50 Tm (3.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 333.50 Tm (Supabase Account: Holds PostgreSQL database tables, Auth users, and the stageconnect-media Storage) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 320.00 Tm (bucket \(photos & songs\).) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 304.50 Tm (4.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 304.50 Tm (Android Package ID \(android.package\): Example: com.clientbrand.apnastage. Once published to Google Play,) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 291.00 Tm (this package ID can NEVER be changed.) Tj ET Q
+q
+1.000 0.984 0.922 rg
+0.880 0.850 0.780 RG 0.60 w
+46.00 150.50 503.00 121.00 re
+B
+Q
+q
+0.898 0.604 0.235 rg
+46.00 150.50 4.00 121.00 re
+f
+Q
+q BT /F2 9.6 Tf 0.043 0.043 0.055 rg 1 0 0 1 59.00 255.50 Tm (Recommended Client Handover Strategy) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 241.50 Tm (Option A \(Cleanest\): Have the client create a free Expo account \(expo.dev\) or Expo Organization and) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 228.50 Tm (invite your account as Developer. Login with npx eas-cli@latest login and run npx eas-cli@latest init so) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 215.50 Tm (projectId and owner belong to the client from Day 1. Option B: Build your preview .apk under your Expo) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 202.50 Tm (ID now for testing; before Play Store release, remove your temporary projectId from app.json, set owner) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 189.50 Tm (to the client's Expo username, and run eas init under the client's account. For Supabase, either) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 176.50 Tm (transfer the project in Project Settings -> Transfer Project or spin up a fresh Supabase project) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 163.50 Tm (under the client's account, run schema.sql through schema_v5.sql, and swap the 2 environment variables.) Tj ET Q
+q
+0.996 0.949 0.949 rg
+0.880 0.850 0.780 RG 0.60 w
+46.00 71.50 503.00 69.00 re
+B
+Q
+q
+0.937 0.267 0.267 rg
+46.00 71.50 4.00 69.00 re
+f
+Q
+q BT /F2 9.6 Tf 0.043 0.043 0.055 rg 1 0 0 1 59.00 124.50 Tm (CRITICAL: Never Lose the Production Android Keystore) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 110.50 Tm (Google Play requires every future .aab update to be signed by the exact same upload Keystore used on) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 97.50 Tm (the first release. Always run 'npx eas-cli@latest credentials -p android' after your first production) Tj ET Q
+q BT /F1 9.2 Tf 0.150 0.150 0.170 rg 1 0 0 1 59.00 84.50 Tm (build and download a backup of the Keystore into the client's secure vault.) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Google Play Store Deployment & Client Ownership Guide) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 1 of 3) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 6227 >>
+stream
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 788.00 Tm (3. Pre-Flight Setup Before Running EAS Build) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 783.00 m 549.00 783.00 l S Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 768.00 Tm (1.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 768.00 Tm (Step 1 -- Run schema_v5.sql in Supabase: If not done yet, run supabase/schema_v5.sql in Supabase SQL) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 754.50 Tm (Editor so seeded demo cards show music/instrument elements instead of stock human faces while) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 741.00 Tm (keeping real accounts like Adam untouched.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 725.50 Tm (2.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 725.50 Tm (Step 2 -- Set android.package and versionCode in app.json: Add a unique reverse-domain) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 712.00 Tm (android.package \(e.g. com.apnastage.app\) and versionCode: 1 inside app.json -> expo -> android.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 696.50 Tm (3.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 696.50 Tm (Step 3 -- Create eas.json in root \(e:\\App\\eas.json\): Defines preview \(outputs .apk for testing\) and) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 683.00 Tm (production \(outputs .aab for Play Store\).) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 667.50 Tm (4.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 667.50 Tm (Step 4 -- Add Supabase keys to EAS Environment: Because .env is local, run eas env:create or add) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 654.00 Tm (EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY inside expo.dev -> Project ->) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 640.50 Tm (Environment Variables.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 625.00 Tm (5.) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 625.00 Tm (Step 5 -- Run TypeScript Verification: Run 'npx tsc --noEmit' locally and confirm exit code 0 before) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 611.50 Tm (queuing any build.) Tj ET Q
+q BT /F2 10.5 Tf 0.150 0.160 0.200 rg 1 0 0 1 46.00 588.00 Tm (Sample app.json android block & eas.json) Tj ET Q
+q
+0.086 0.086 0.106 rg
+46.00 300.00 503.00 273.00 re
+f
+Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 559.00 Tm (// In app.json -> expo.android:) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 547.50 Tm ("android": {) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 536.00 Tm ("package": "com.apnastage.app",) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 524.50 Tm ("versionCode": 1,) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 513.00 Tm ("adaptiveIcon": {) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 501.50 Tm ("backgroundColor": "#0B0B0E",) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 490.00 Tm ("foregroundImage": "./assets/android-icon-foreground.png",) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 478.50 Tm ("backgroundImage": "./assets/android-icon-background.png",) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 467.00 Tm ("monochromeImage": "./assets/android-icon-monochrome.png") Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 455.50 Tm (}) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 444.00 Tm (}) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 432.50 Tm () Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 421.00 Tm (// New file e:\\App\\eas.json:) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 409.50 Tm ({) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 398.00 Tm ("cli": { "version": ">= 12.5.2", "appVersionSource": "local" },) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 386.50 Tm ("build": {) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 375.00 Tm ("development": { "developmentClient": true, "distribution": "internal" },) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 363.50 Tm ("preview": { "distribution": "internal", "android": { "buildType": "apk" } },) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 352.00 Tm ("production": { "android": { "buildType": "app-bundle" } }) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 340.50 Tm (},) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 329.00 Tm ("submit": { "production": {} }) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 317.50 Tm (}) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 284.00 Tm (4. Building Preview APK & Production AAB) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 279.00 m 549.00 279.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 140.50 503.00 123.50 re
+f
+Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 250.00 Tm (# 1\) Login and link project to your \(or client's\) Expo account:) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 238.50 Tm (npx eas-cli@latest login) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 227.00 Tm (npx eas-cli@latest init) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 215.50 Tm () Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 204.00 Tm (# 2\) Build test .apk \(shareable download link & QR code in ~10-20 min\):) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 192.50 Tm (npx eas-cli@latest build --platform android --profile preview) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 181.00 Tm () Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 169.50 Tm (# 3\) Build Play Store .aab \(~10-20 min\):) Tj ET Q
+q BT /F3 8.4 Tf 0.950 0.950 0.970 rg 1 0 0 1 56.00 158.00 Tm (npx eas-cli@latest build --platform android --profile production) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Google Play Store Deployment & Client Ownership Guide) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 2 of 3) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 7041 >>
+stream
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 788.00 Tm (5. Full Google Play Console Release Process \(Start to Finish\)) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 783.00 m 549.00 783.00 l S Q
+q
+0.086 0.086 0.106 rg
+46.00 746.00 503.00 22.00 re
+f
+Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 52.00 755.00 Tm (Stage) Tj ET Q
+q BT /F2 9.0 Tf 0.960 0.960 0.970 rg 1 0 0 1 182.78 755.00 Tm (Exact Play Console Tasks) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 676.00 503.00 70.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 733.00 Tm (1. Developer Account &) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 721.00 Tm (Verification) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 746.00 m 176.78 676.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 733.00 Tm (Register Google Play Developer account \($25 one-time\) under the client's legal) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 721.00 Tm (name or company. Complete ID/business verification. Note: Personal developer) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 709.00 Tm (accounts created after Nov 2023 must run a 14-day closed test with at least 12) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 697.00 Tm (opted-in testers before Production unlocks \(Organization accounts skip the) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 685.00 Tm (12-tester wait\).) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 642.00 503.00 34.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 663.00 Tm (2. Create App Listing) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 676.00 m 176.78 642.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 663.00 Tm (Open Play Console -> Create app -> Name: ApnaStage -> Language: English -> App) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 651.00 Tm (-> Free -> accept declarations.) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 596.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 629.00 Tm (3. Graphics & Store Copy) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 642.00 m 176.78 596.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 629.00 Tm (Upload 512x512 PNG App Icon, 1024x500 Feature Graphic, at least 2 phone) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 617.00 Tm (screenshots \(Home Feed, Artist Showcase, Stages/Jams, Journey tracker\), short) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 605.00 Tm (description \(<=80 chars\), and full description \(<=4,000 chars\).) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 514.00 503.00 82.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 583.00 Tm (4. Privacy Policy, Data) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 571.00 Tm (Safety & Access) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 596.00 m 176.78 514.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 583.00 Tm (Add a live HTTPS Privacy Policy URL and Account Deletion instructions \(required) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 571.00 Tm (for apps with sign-up\). Under Data Safety, declare Email/Name \(Auth/Profile\) and) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 559.00 Tm (User Audio/Photos \(stored via Supabase HTTPS\). Provide demo test credentials) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 547.00 Tm (under App Access for Google reviewers. Complete IARC Content Rating \(Teen / 12+) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 535.00 Tm (due to user-generated content\). Note why RECORD_AUDIO is declared \(live) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 523.00 Tm (freestyle/beatbox recording\).) Tj ET Q
+q
+1.000 1.000 1.000 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 456.00 503.00 58.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 501.00 Tm (5. Internal Testing Track) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 514.00 m 176.78 456.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 501.00 Tm (Upload your .aab under Testing -> Internal testing -> Create new release \(or) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 489.00 Tm (configure a Google Service Account JSON in Play Console + Cloud Console and run) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 477.00 Tm ('npx eas-cli@latest submit -p android --profile production'\). Add tester Gmail) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 465.00 Tm (addresses and verify the Play Store install on a real Android phone.) Tj ET Q
+q
+0.980 0.980 0.985 rg
+0.830 0.830 0.850 RG 0.50 w
+46.00 410.00 503.00 46.00 re
+B
+Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 443.00 Tm (6. Production Rollout &) Tj ET Q
+q BT /F2 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 52.00 431.00 Tm (Review) Tj ET Q
+q 0.830 0.830 0.850 RG 0.50 w 176.78 456.00 m 176.78 410.00 l S Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 443.00 Tm (Promote release to Production, select countries/regions, and click Send for) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 431.00 Tm (review. Initial Google review normally takes 2 to 7 days \(up to 14 days for) Tj ET Q
+q BT /F1 8.9 Tf 0.110 0.110 0.130 rg 1 0 0 1 182.78 419.00 Tm (brand-new accounts\). Once approved, status changes to Published on Google Play.) Tj ET Q
+q BT /F2 12.5 Tf 0.043 0.043 0.055 rg 1 0 0 1 46.00 394.00 Tm (6. Updating the App After Release) Tj ET Q
+q 0.898 0.604 0.235 RG 1.60 w 46.00 389.00 m 549.00 389.00 l S Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 374.00 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 374.00 Tm (Code / UI Fixes Only \(OTA Update\): Install expo-updates BEFORE your store build \('npx expo install) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 360.50 Tm (expo-updates' + 'eas update:configure'\). After release, push JS/UI fixes in 1-2 minutes via 'npx) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 347.00 Tm (eas-cli@latest update --branch production --message "Fix"' without waiting for Google Play review.) Tj ET Q
+q BT /F2 9.6 Tf 0.720 0.450 0.120 rg 1 0 0 1 52.00 331.50 Tm (*) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 331.50 Tm (Native / Icon / Permission Changes \(New AAB\): Whenever app.json, app icons, splash screen, or native) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 318.00 Tm (packages change, bump 'version' and increment 'android.versionCode' \(1 -> 2\), run 'npx eas-cli@latest) Tj ET Q
+q BT /F1 9.6 Tf 0.120 0.120 0.140 rg 1 0 0 1 68.00 304.50 Tm (build -p android --profile production', and upload the new .aab in Play Console.) Tj ET Q
+q 0.85 0.85 0.87 RG 0.5 w 46.00 40.00 m 549.00 40.00 l S Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 46.00 28.00 Tm (ApnaStage -- Google Play Store Deployment & Client Ownership Guide) Tj ET Q
+q BT /F1 8.0 Tf 0.45 0.45 0.50 rg 1 0 0 1 497.00 28.00 Tm (Page 3 of 3) Tj ET Q
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000422 00000 n 
+0000000568 00000 n 
+0000008907 00000 n 
+0000009053 00000 n 
+0000015332 00000 n 
+0000015480 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+22574
+%%EOF
