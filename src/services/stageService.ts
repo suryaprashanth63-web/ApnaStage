@@ -291,6 +291,36 @@ export async function uploadImageToStorage(
   return data.publicUrl;
 }
 
+export async function uploadImageUriToStorage(
+  userId: string,
+  localUri: string,
+  mimeType = 'image/jpeg',
+  folder = 'gallery'
+): Promise<string> {
+  if (!isSupabaseConfigured) {
+    throw new Error('Connect your Supabase project in .env to upload media.');
+  }
+
+  const fileBytes = await readLocalUriAsArrayBuffer(localUri);
+  const ext = mimeType.includes('png') ? 'png' : 'jpg';
+  const filePath = `${userId}/${folder}_${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from('stageconnect-media')
+    .upload(filePath, fileBytes, {
+      contentType: mimeType || 'image/jpeg',
+      upsert: true,
+    });
+
+  if (uploadError) throw uploadError;
+
+  const { data } = supabase.storage
+    .from('stageconnect-media')
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
+
 async function readLocalUriAsArrayBuffer(localUri: string): Promise<ArrayBuffer> {
   try {
     const file = new File(localUri);
@@ -300,22 +330,27 @@ async function readLocalUriAsArrayBuffer(localUri: string): Promise<ArrayBuffer>
       data.byteOffset + data.byteLength
     ) as ArrayBuffer;
   } catch {
-    return await new Promise<ArrayBuffer>((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.onload = () => {
-        if (xhr.response instanceof ArrayBuffer) {
-          resolve(xhr.response);
-        } else {
-          reject(new Error('Could not read audio bytes from selected file.'));
-        }
-      };
-      xhr.onerror = () => {
-        reject(new Error('Could not read audio file from device storage.'));
-      };
-      xhr.responseType = 'arraybuffer';
-      xhr.open('GET', localUri, true);
-      xhr.send(null);
-    });
+    try {
+      const resp = await fetch(localUri);
+      return await resp.arrayBuffer();
+    } catch {
+      return await new Promise<ArrayBuffer>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.onload = () => {
+          if (xhr.response instanceof ArrayBuffer) {
+            resolve(xhr.response);
+          } else {
+            reject(new Error('Could not read file bytes from device storage.'));
+          }
+        };
+        xhr.onerror = () => {
+          reject(new Error('Could not read file from device storage.'));
+        };
+        xhr.responseType = 'arraybuffer';
+        xhr.open('GET', localUri, true);
+        xhr.send(null);
+      });
+    }
   }
 }
 
@@ -1607,6 +1642,49 @@ export async function fetchUserBasicInfo(userId: string): Promise<FollowPersonIt
   return list[0] ?? null;
 }
 
+const MEDIA_PREFIX = '__APNAMEDIA__:';
+
+function decodeDirectMessageRow(row: DirectMessage): DirectMessage {
+  if (
+    (!row.message_type || row.message_type === 'text') &&
+    typeof row.body === 'string' &&
+    row.body.startsWith(MEDIA_PREFIX)
+  ) {
+    try {
+      const parsed = JSON.parse(row.body.slice(MEDIA_PREFIX.length)) as {
+        t?: DirectMessageType;
+        u?: string | null;
+        title?: string | null;
+        dropId?: string | null;
+        text?: string;
+      };
+      return {
+        ...row,
+        message_type: parsed.t ?? 'text',
+        media_url: parsed.u ?? null,
+        media_title: parsed.title ?? null,
+        drop_id: parsed.dropId ?? null,
+        body: parsed.text ?? row.body,
+      };
+    } catch {
+      return row;
+    }
+  }
+  return row;
+}
+
+function isMissingColumnError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const code = String((error as { code?: unknown }).code ?? '');
+  const msg = String((error as { message?: unknown }).message ?? '').toLowerCase();
+  return (
+    code === 'PGRST204' ||
+    code === '42703' ||
+    msg.includes('column') ||
+    msg.includes('schema cache')
+  );
+}
+
 export async function fetchDirectMessages(
   myUserId: string,
   otherUserId: string
@@ -1620,7 +1698,7 @@ export async function fetchDirectMessages(
     )
     .order('created_at', { ascending: true });
   if (error) return [];
-  return (data ?? []) as DirectMessage[];
+  return ((data ?? []) as DirectMessage[]).map(decodeDirectMessageRow);
 }
 
 export async function sendDirectMessage(payload: {
@@ -1639,7 +1717,7 @@ export async function sendDirectMessage(payload: {
     throw new Error('Connect Supabase first to send messages.');
   }
   const msgType: DirectMessageType = payload.messageType ?? 'text';
-  const { data, error } = await supabase
+  let result = await supabase
     .from('direct_messages')
     .insert({
       sender_id: payload.senderId,
@@ -1655,7 +1733,34 @@ export async function sendDirectMessage(payload: {
     })
     .select('*')
     .single();
-  if (error) throw error;
+
+  if (result.error && isMissingColumnError(result.error)) {
+    const encodedBody =
+      msgType === 'text'
+        ? payload.body
+        : `${MEDIA_PREFIX}${JSON.stringify({
+            t: msgType,
+            u: payload.mediaUrl ?? null,
+            title: payload.mediaTitle ?? null,
+            dropId: payload.dropId ?? null,
+            text: payload.body,
+          })}`;
+
+    result = await supabase
+      .from('direct_messages')
+      .insert({
+        sender_id: payload.senderId,
+        sender_name: payload.senderName,
+        recipient_id: payload.recipientId,
+        recipient_name: payload.recipientName,
+        body: encodedBody,
+        collab_id: payload.collabId ?? null,
+      })
+      .select('*')
+      .single();
+  }
+
+  if (result.error) throw result.error;
 
   const notifBody =
     msgType === 'image'
@@ -1673,7 +1778,7 @@ export async function sendDirectMessage(payload: {
     body: notifBody,
   });
 
-  return data as DirectMessage;
+  return decodeDirectMessageRow(result.data as DirectMessage);
 }
 
 export async function markDirectMessagesRead(
@@ -1708,7 +1813,8 @@ export async function fetchChatThreads(myUserId: string): Promise<ChatThreadSumm
     { lastMessage: string; lastTimestamp: string; unreadCount: number; fallbackName: string }
   >();
 
-  for (const row of data as DirectMessage[]) {
+  for (const rawRow of data as DirectMessage[]) {
+    const row = decodeDirectMessageRow(rawRow);
     const otherId = row.sender_id === myUserId ? row.recipient_id : row.sender_id;
     const fallbackName = row.sender_id === myUserId ? row.recipient_name : row.sender_name;
     const existing = threadMap.get(otherId);

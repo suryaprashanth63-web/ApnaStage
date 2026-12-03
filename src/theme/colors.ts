@@ -114,3 +114,13 @@ export function formatActiveStatus(
   if (diffDays <= 7) return { isOnline: false, label: `Active ${diffDays}d ago` };
   return { isOnline: false, label: 'Active recently' };
 }
+
+export function getErrorMessage(err: unknown, fallback: string): string {
+  if (err instanceof Error && err.message) return err.message;
+  if (typeof err === 'string' && err.trim()) return err;
+  if (err && typeof err === 'object' && 'message' in err) {
+    const msg = (err as { message?: unknown }).message;
+    if (typeof msg === 'string' && msg.trim()) return msg;
+  }
+  return fallback;
+}

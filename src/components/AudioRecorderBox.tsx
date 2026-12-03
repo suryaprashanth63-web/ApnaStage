@@ -11,14 +11,13 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 import { uploadAudioToStorage } from '@/services/stageService';
-import { Colors } from '@/theme/colors';
+import { Colors, getErrorMessage } from '@/theme/colors';
 
 interface AudioRecorderBoxProps {
   userId: string;
@@ -54,11 +53,11 @@ export function AudioRecorderBox({
           minute: '2-digit',
         })})`;
         await onUploaded(url, label);
-        Alert.alert('Audio Uploaded!', 'Your recorded audio is live.');
+        Alert.alert('Audio Sent!', 'Your recorded audio was uploaded.');
       } catch (err: unknown) {
         Alert.alert(
           'Upload Failed',
-          err instanceof Error ? err.message : 'Could not upload recording.'
+          getErrorMessage(err, 'Could not upload recording.')
         );
       } finally {
         setUploading(false);
@@ -84,7 +83,7 @@ export function AudioRecorderBox({
     } catch (err: unknown) {
       Alert.alert(
         'Mic Error',
-        err instanceof Error ? err.message : 'Could not start microphone.'
+        getErrorMessage(err, 'Could not start microphone.')
       );
     }
   };
@@ -93,9 +92,14 @@ export function AudioRecorderBox({
     if (uploading || recorderState.isRecording) return;
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: 'audio/*',
-        copyToCacheDirectory: Platform.OS !== 'android',
-      });
+        type: ['audio/*', '*/*'],
+        copyToCacheDirectory: true,
+      }).catch(() =>
+        DocumentPicker.getDocumentAsync({
+          type: 'audio/*',
+          copyToCacheDirectory: false,
+        })
+      );
       if (result.canceled || !result.assets?.[0]) return;
 
       const file = result.assets[0];
@@ -109,11 +113,11 @@ export function AudioRecorderBox({
       );
       const cleanName = (file.name || 'Uploaded Track').replace(/\.[^/.]+$/, '');
       await onUploaded(url, cleanName);
-      Alert.alert('Song Uploaded!', `"${cleanName}" was uploaded to Supabase.`);
+      Alert.alert('Song Sent!', `"${cleanName}" was uploaded cleanly.`);
     } catch (err: unknown) {
       Alert.alert(
         'Upload Failed',
-        err instanceof Error ? err.message : 'Could not upload audio file.'
+        getErrorMessage(err, 'Could not upload audio file.')
       );
     } finally {
       setUploading(false);

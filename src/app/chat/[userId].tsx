@@ -37,8 +37,9 @@ import {
   sendDirectMessage,
   updateCollabStatus,
   uploadImageToStorage,
+  uploadImageUriToStorage,
 } from '@/services/stageService';
-import { Colors, formatActiveStatus } from '@/theme/colors';
+import { Colors, formatActiveStatus, getErrorMessage } from '@/theme/colors';
 import { getArtistElementImage, getDropCover } from '@/theme/media';
 import { Artist, CollabRequest, DirectMessage, RawDrop } from '@/types/database';
 
@@ -154,7 +155,7 @@ export default function DirectChatScreen() {
       setText(body);
       Alert.alert(
         'Message Error',
-        err instanceof Error ? err.message : 'Could not send message.'
+        getErrorMessage(err, 'Could not send message.')
       );
     } finally {
       setSending(false);
@@ -170,30 +171,43 @@ export default function DirectChatScreen() {
           Alert.alert('Permission needed', 'Allow camera access to snap & send photos.');
           return;
         }
+      } else {
+        const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!perm.granted) {
+          Alert.alert('Permission needed', 'Allow photo gallery access to send photos.');
+          return;
+        }
       }
       const res = useCamera
         ? await ImagePicker.launchCameraAsync({
             mediaTypes: ['images'],
-            allowsEditing: true,
-            quality: 0.75,
+            allowsEditing: false,
+            quality: 0.65,
             base64: true,
           })
         : await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
-            allowsEditing: true,
-            quality: 0.75,
+            allowsEditing: false,
+            quality: 0.65,
             base64: true,
           });
       const asset = res.assets?.[0];
-      if (res.canceled || !asset?.base64) return;
+      if (res.canceled || !asset) return;
 
       setSending(true);
-      const url = await uploadImageToStorage(
-        user.id,
-        asset.base64,
-        asset.mimeType ?? 'image/jpeg',
-        'dm_photos'
-      );
+      const url = asset.base64
+        ? await uploadImageToStorage(
+            user.id,
+            asset.base64,
+            asset.mimeType ?? 'image/jpeg',
+            'dm_photos'
+          )
+        : await uploadImageUriToStorage(
+            user.id,
+            asset.uri,
+            asset.mimeType ?? 'image/jpeg',
+            'dm_photos'
+          );
       const created = await sendDirectMessage({
         senderId: user.id,
         senderName: profile.full_name,
@@ -208,7 +222,7 @@ export default function DirectChatScreen() {
     } catch (err: unknown) {
       Alert.alert(
         'Photo Error',
-        err instanceof Error ? err.message : 'Could not send photo.'
+        getErrorMessage(err, 'Could not send photo.')
       );
     } finally {
       setSending(false);
@@ -246,7 +260,7 @@ export default function DirectChatScreen() {
     } catch (err: unknown) {
       Alert.alert(
         'Share Error',
-        err instanceof Error ? err.message : 'Could not share track.'
+        getErrorMessage(err, 'Could not share track.')
       );
     } finally {
       setSending(false);
