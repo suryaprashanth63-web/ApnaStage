@@ -1,7 +1,8 @@
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as Updates from 'expo-updates';
 import React, { useEffect } from 'react';
-import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState, Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { PlayerProvider } from '@/context/PlayerContext';
@@ -71,6 +72,33 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  useEffect(() => {
+    let checking = false;
+    const syncOtaUpdate = async () => {
+      if (__DEV__ || !Updates.isEnabled || checking) return;
+      try {
+        checking = true;
+        const result = await Updates.checkForUpdateAsync();
+        if (result.isAvailable) {
+          await Updates.fetchUpdateAsync();
+          await Updates.reloadAsync();
+        }
+      } catch {
+        // Ignore network/offline check errors
+      } finally {
+        checking = false;
+      }
+    };
+
+    syncOtaUpdate();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        syncOtaUpdate();
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
   return (
     <SafeAreaProvider>
       <AuthProvider>

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
+import * as Updates from 'expo-updates';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -104,6 +105,7 @@ export default function StudioAndJourneyScreen() {
   const [mediaType, setMediaType] = useState<MediaType>('audio');
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -897,6 +899,50 @@ export default function StudioAndJourneyScreen() {
           </View>
           </>
         )}
+
+      <View style={styles.sectionCard}>
+        <Text style={styles.sectionTitle}>App Version & OTA Updates</Text>
+        <Text style={styles.hint}>
+          {Updates.updateId
+            ? `Live OTA Update: ${Updates.updateId.slice(0, 8)} (${Updates.channel ?? 'preview'})`
+            : 'Built-in APK Bundle (v1.0.0)'}
+        </Text>
+        <Pressable
+          style={styles.secondaryBtn}
+          disabled={checkingUpdate}
+          onPress={async () => {
+            if (__DEV__ || !Updates.isEnabled) {
+              Alert.alert('Development Mode', 'OTA updates work inside the installed preview APK.');
+              return;
+            }
+            try {
+              setCheckingUpdate(true);
+              const res = await Updates.checkForUpdateAsync();
+              if (!res.isAvailable) {
+                Alert.alert('Up to Date', 'You already have the latest ApnaStage update!');
+                return;
+              }
+              await Updates.fetchUpdateAsync();
+              Alert.alert('Update Ready', 'Reloading app with the newest fixes now.', [
+                { text: 'Reload', onPress: () => Updates.reloadAsync() },
+              ]);
+            } catch (err: unknown) {
+              Alert.alert(
+                'Update Check Failed',
+                err instanceof Error ? err.message : 'Check your internet connection.'
+              );
+            } finally {
+              setCheckingUpdate(false);
+            }
+          }}
+        >
+          <Ionicons name="cloud-download-outline" size={18} color={Colors.primary} />
+          <Text style={styles.secondaryBtnText}>
+            {checkingUpdate ? 'Checking & Downloading...' : 'Check & Apply App Update'}
+          </Text>
+        </Pressable>
+      </View>
+
       <FollowListModal
         visible={followModalOpen}
         title={followModalTitle}
