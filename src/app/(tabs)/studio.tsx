@@ -706,9 +706,10 @@ export default function StudioAndJourneyScreen() {
                 <Pressable
                   style={styles.publicLinkPill}
                   onPress={() => router.push(`/artist/${myArtist.id}`)}
+                  hitSlop={8}
+                  accessibilityLabel="View Showcase"
                 >
-                  <Ionicons name="eye-outline" size={14} color={Colors.black} />
-                  <Text style={styles.publicLinkText}>View Showcase</Text>
+                  <Ionicons name="eye-outline" size={17} color={Colors.black} />
                 </Pressable>
               )}
             </View>
@@ -1109,15 +1110,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   publicLinkPill: {
-    flexDirection: 'row',
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
-    gap: 5,
+    justifyContent: 'center',
     backgroundColor: Colors.primary,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 999,
   },
-  publicLinkText: { color: Colors.black, fontSize: 11, fontWeight: '900' },
   subDivider: {
     marginTop: 14,
     paddingTop: 10,
