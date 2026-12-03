@@ -14,6 +14,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CHANCE_TYPES, Colors } from '@/theme/colors';
 import { ChanceType } from '@/types/database';
 
@@ -42,6 +43,7 @@ export function HostChanceModal({
   onClose,
   onSubmit,
 }: HostChanceModalProps) {
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState('');
   const [chanceType, setChanceType] = useState<ChanceType>('Open Mic');
   const [city, setCity] = useState(defaultCity || 'Bengaluru');
@@ -88,7 +90,12 @@ export function HostChanceModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Post a Stage / Studio Chance</Text>

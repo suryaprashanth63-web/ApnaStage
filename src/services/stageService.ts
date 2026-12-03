@@ -26,6 +26,7 @@ import {
   Crew,
   CrewMember,
   DirectMessage,
+  DirectMessageType,
   DropComment,
   DropType,
   Jam,
@@ -1275,6 +1276,20 @@ export interface FollowPersonItem {
   category: string | null;
   city: string;
   avatarUrl: string | null;
+  lastActiveAt: string | null;
+}
+
+export async function touchLastActive(userId: string): Promise<void> {
+  if (!isSupabaseConfigured || !userId) return;
+  const nowIso = new Date().toISOString();
+  try {
+    await Promise.all([
+      supabase.from('profiles').update({ last_active_at: nowIso }).eq('id', userId),
+      supabase.from('artists').update({ last_active_at: nowIso }).eq('user_id', userId),
+    ]);
+  } catch {
+    // ignore before v7 migration
+  }
 }
 
 export async function fetchMyFollowingUserIds(userId: string): Promise<string[]> {
@@ -1405,6 +1420,12 @@ async function resolveUserCards(userIds: string[]): Promise<FollowPersonItem[]> 
       category: a?.category ?? (p?.role === 'organizer' ? 'Organizer' : 'Artist'),
       city: a?.city ?? p?.city ?? 'India',
       avatarUrl: a?.avatar_url ?? p?.avatar_url ?? null,
+      lastActiveAt:
+        p?.last_active_at ??
+        a?.last_active_at ??
+        p?.updated_at ??
+        a?.updated_at ??
+        null,
     };
   });
 }
@@ -1581,14 +1602,7 @@ export async function updateCollabStatus(payload: {
   return updated;
 }
 
-export async function fetchUserBasicInfo(userId: string): Promise<{
-  userId: string;
-  name: string;
-  artistId: string | null;
-  category: string | null;
-  city: string;
-  avatarUrl: string | null;
-} | null> {
+export async function fetchUserBasicInfo(userId: string): Promise<FollowPersonItem | null> {
   const list = await resolveUserCards([userId]);
   return list[0] ?? null;
 }
@@ -1615,11 +1629,16 @@ export async function sendDirectMessage(payload: {
   recipientId: string;
   recipientName: string;
   body: string;
+  messageType?: DirectMessageType;
+  mediaUrl?: string | null;
+  mediaTitle?: string | null;
+  dropId?: string | null;
   collabId?: string | null;
 }): Promise<DirectMessage> {
   if (!isSupabaseConfigured) {
     throw new Error('Connect Supabase first to send messages.');
   }
+  const msgType: DirectMessageType = payload.messageType ?? 'text';
   const { data, error } = await supabase
     .from('direct_messages')
     .insert({
@@ -1628,17 +1647,30 @@ export async function sendDirectMessage(payload: {
       recipient_id: payload.recipientId,
       recipient_name: payload.recipientName,
       body: payload.body,
+      message_type: msgType,
+      media_url: payload.mediaUrl ?? null,
+      media_title: payload.mediaTitle ?? null,
+      drop_id: payload.dropId ?? null,
       collab_id: payload.collabId ?? null,
     })
     .select('*')
     .single();
   if (error) throw error;
 
+  const notifBody =
+    msgType === 'image'
+      ? 'Sent a photo'
+      : msgType === 'audio'
+      ? `Sent an audio note${payload.mediaTitle ? `: ${payload.mediaTitle}` : ''}`
+      : msgType === 'drop_share'
+      ? `Shared a drop${payload.mediaTitle ? `: ${payload.mediaTitle}` : ''}`
+      : payload.body.slice(0, 120);
+
   await tryInsertNotification({
     user_id: payload.recipientId,
     link_route: `/chat/${payload.senderId}`,
     title: `Message from ${payload.senderName}`,
-    body: payload.body.slice(0, 120),
+    body: notifBody,
   });
 
   return data as DirectMessage;
@@ -1683,8 +1715,16 @@ export async function fetchChatThreads(myUserId: string): Promise<ChatThreadSumm
     const isUnread = row.recipient_id === myUserId && !row.is_read;
 
     if (!existing) {
+      const preview =
+        row.message_type === 'image'
+          ? '📷 Photo'
+          : row.message_type === 'audio'
+          ? `🎤 ${row.media_title || 'Voice / Audio Clip'}`
+          : row.message_type === 'drop_share'
+          ? `🎵 Shared drop: ${row.media_title || row.body}`
+          : row.body;
       threadMap.set(otherId, {
-        lastMessage: row.body,
+        lastMessage: preview,
         lastTimestamp: row.created_at,
         unreadCount: isUnread ? 1 : 0,
         fallbackName,
@@ -1707,6 +1747,7 @@ export async function fetchChatThreads(myUserId: string): Promise<ChatThreadSumm
       otherArtistId: card?.artistId ?? null,
       otherCategory: card?.category ?? null,
       otherAvatarUrl: card?.avatarUrl ?? null,
+      otherLastActiveAt: card?.lastActiveAt ?? null,
       lastMessage: info.lastMessage,
       lastTimestamp: info.lastTimestamp,
       unreadCount: info.unreadCount,

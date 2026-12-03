@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fetchRawDrops } from '@/services/stageService';
 import { COLLAB_TYPES, Colors } from '@/theme/colors';
 import { Artist, CollabType, RawDrop } from '@/types/database';
@@ -46,6 +47,7 @@ export function CollabRequestModal({
   onClose,
   onSubmit,
 }: CollabRequestModalProps) {
+  const insets = useSafeAreaInsets();
   const [collabType, setCollabType] = useState<CollabType>('Feature / Verse');
   const [projectTitle, setProjectTitle] = useState('');
   const [contribution, setContribution] = useState('');
@@ -111,7 +113,12 @@ export function CollabRequestModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.title}>Collab with {recipientArtist.stage_name}</Text>

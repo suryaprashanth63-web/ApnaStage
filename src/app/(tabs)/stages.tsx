@@ -15,7 +15,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CityFilterModal } from '@/components/CityFilterModal';
 import { HostChanceModal } from '@/components/HostChanceModal';
 import { HostJamModal } from '@/components/HostJamModal';
@@ -35,6 +35,7 @@ import { ChanceType, StageChance, Venue } from '@/types/database';
 
 export default function StagesAndSpotsScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { user, profile, myArtist, exitGuestMode, refreshProfile } = useAuth();
 
   const [mode, setMode] = useState<'chances' | 'venues'>('chances');
@@ -211,7 +212,7 @@ export default function StagesAndSpotsScreen() {
               selectedCity !== 'All Cities' && styles.locationFilterTextActive,
             ]}
           >
-            Filter: {selectedCity}
+            {selectedCity}
           </Text>
           <Ionicons
             name="chevron-down"
@@ -422,7 +423,12 @@ export default function StagesAndSpotsScreen() {
 
       <Modal visible={Boolean(pitchTarget)} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
-          <View style={styles.pitchSheet}>
+          <View
+            style={[
+              styles.pitchSheet,
+              { paddingBottom: Math.max(insets.bottom, 20) + 12 },
+            ]}
+          >
             <Text style={styles.pitchTitle}>Pitch for {pitchTarget?.title}</Text>
             <Text style={styles.pitchSub}>
               Share your style, beatbox/rap vibe, or why you belong on this lineup.

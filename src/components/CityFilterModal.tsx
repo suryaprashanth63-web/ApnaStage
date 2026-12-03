@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CITIES, Colors } from '@/theme/colors';
 
 interface CityFilterModalProps {
@@ -26,6 +27,7 @@ export function CityFilterModal({
   onClose,
   extraCities = [],
 }: CityFilterModalProps) {
+  const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
 
   const allOptions = useMemo(() => {
@@ -43,7 +45,13 @@ export function CityFilterModal({
   return (
     <Modal visible={visible} animationType="slide" transparent>
       <Pressable style={styles.overlay} onPress={onClose}>
-        <Pressable style={styles.sheet} onPress={(e) => e.stopPropagation()}>
+        <Pressable
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+          onPress={(e) => e.stopPropagation()}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Filter by City / Location</Text>

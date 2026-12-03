@@ -15,6 +15,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AudioRecorderBox } from '@/components/AudioRecorderBox';
 import { uploadImageToStorage } from '@/services/stageService';
 import { Colors } from '@/theme/colors';
@@ -50,6 +51,7 @@ export function PostDropModal({
   onClose,
   onSubmit,
 }: PostDropModalProps) {
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState('');
   const [dropType, setDropType] = useState<DropType>('freestyle');
   const [neighborhood, setNeighborhood] = useState('');
@@ -123,7 +125,12 @@ export function PostDropModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Drop Raw Talent</Text>

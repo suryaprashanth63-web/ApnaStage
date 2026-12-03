@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, JAM_TYPES } from '@/theme/colors';
 import { JamType } from '@/types/database';
 
@@ -48,6 +49,7 @@ export function HostJamModal({
   onClose,
   onSubmit,
 }: HostJamModalProps) {
+  const insets = useSafeAreaInsets();
   const [title, setTitle] = useState('');
   const [jamType, setJamType] = useState<JamType>('Beatbox');
   const [neighborhood, setNeighborhood] = useState(initialNeighborhood ?? '');
@@ -109,7 +111,12 @@ export function HostJamModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Host an Open Jam / Cypher</Text>

@@ -30,7 +30,7 @@ export default function TabsLayout() {
           },
           tabBarActiveTintColor: Colors.primary,
           tabBarInactiveTintColor: Colors.textMuted,
-          tabBarLabelStyle: { fontSize: 11, fontWeight: '800' },
+          tabBarLabelStyle: { fontSize: 9.5, fontWeight: '800' },
         }}
       >
         <Tabs.Screen
@@ -65,6 +65,19 @@ export default function TabsLayout() {
           name="bookings"
           options={{
             title: 'Activity',
+            tabBarIcon: ({ color, focused }) => (
+              <Ionicons
+                name={focused ? 'calendar' : 'calendar-outline'}
+                size={21}
+                color={String(color)}
+              />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="messages"
+          options={{
+            title: 'Messages',
             tabBarBadge: unreadInboxCount > 0 ? unreadInboxCount : undefined,
             tabBarBadgeStyle: {
               backgroundColor: Colors.primary,
@@ -72,10 +85,10 @@ export default function TabsLayout() {
               fontSize: 10,
               fontWeight: '900',
             },
-            tabBarIcon: ({ color, size, focused }) => (
+            tabBarIcon: ({ color, focused }) => (
               <Ionicons
-                name={focused ? 'calendar' : 'calendar-outline'}
-                size={size}
+                name={focused ? 'paper-plane' : 'paper-plane-outline'}
+                size={21}
                 color={String(color)}
               />
             ),
@@ -92,10 +105,10 @@ export default function TabsLayout() {
               fontSize: 10,
               fontWeight: '900',
             },
-            tabBarIcon: ({ color, size, focused }) => (
+            tabBarIcon: ({ color, focused }) => (
               <Ionicons
                 name={focused ? 'notifications' : 'notifications-outline'}
-                size={size}
+                size={21}
                 color={String(color)}
               />
             ),

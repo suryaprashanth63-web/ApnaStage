@@ -95,3 +95,22 @@ export const CITIES = [
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
+
+export function formatActiveStatus(
+  lastActiveAt?: string | null,
+  fallbackUpdatedAt?: string | null
+): { isOnline: boolean; label: string } {
+  const ts = lastActiveAt || fallbackUpdatedAt;
+  if (!ts) return { isOnline: false, label: 'Offline' };
+  const ms = new Date(ts).getTime();
+  if (Number.isNaN(ms)) return { isOnline: false, label: 'Offline' };
+
+  const diffMin = Math.floor((Date.now() - ms) / 60000);
+  if (diffMin < 5) return { isOnline: true, label: 'Active now' };
+  if (diffMin < 60) return { isOnline: false, label: `Active ${diffMin}m ago` };
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return { isOnline: false, label: `Active ${diffHr}h ago` };
+  const diffDays = Math.floor(diffHr / 24);
+  if (diffDays <= 7) return { isOnline: false, label: `Active ${diffDays}d ago` };
+  return { isOnline: false, label: 'Active recently' };
+}

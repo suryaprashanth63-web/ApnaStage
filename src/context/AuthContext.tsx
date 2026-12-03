@@ -1,5 +1,6 @@
 import { Session, User } from '@supabase/supabase-js';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import {
   fetchMyArtistProfile,
@@ -7,6 +8,7 @@ import {
   fetchNotifications,
   fetchProfile,
   fetchUnreadInboxCount,
+  touchLastActive,
   upsertMyArtistProfile,
   upsertProfile,
 } from '@/services/stageService';
@@ -122,6 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         fetchNotifications(uid),
         fetchMyJourneyProgress(uid, artist?.id ?? null),
         fetchUnreadInboxCount(uid),
+        touchLastActive(uid),
       ]);
       setUnreadCount(notifs.filter((n) => !n.is_read).length);
       setUnreadInboxCount(inboxCnt);
@@ -162,6 +165,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       listener.subscription.unsubscribe();
     };
   }, [loadUserData]);
+
+  useEffect(() => {
+    const uid = session?.user?.id;
+    if (!uid || !isSupabaseConfigured) return;
+
+    const timer = setInterval(() => {
+      touchLastActive(uid);
+    }, 60000);
+
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        touchLastActive(uid);
+      }
+    });
+
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, [session?.user?.id]);
 
   const refreshProfile = useCallback(async () => {
     await loadUserData(session);

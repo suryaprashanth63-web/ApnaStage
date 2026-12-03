@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, formatINR } from '@/theme/colors';
 import { Artist } from '@/types/database';
 
@@ -35,6 +36,7 @@ export function BookingRequestModal({
   onClose,
   onSubmit,
 }: BookingRequestModalProps) {
+  const insets = useSafeAreaInsets();
   const [eventTitle, setEventTitle] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [venue, setVenue] = useState('');
@@ -80,7 +82,12 @@ export function BookingRequestModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Book {artist.stage_name}</Text>

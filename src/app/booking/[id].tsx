@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useAuth } from '@/context/AuthContext';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
@@ -27,6 +28,7 @@ import { Booking, BookingMessage, BookingStatus } from '@/types/database';
 
 export default function BookingNegotiationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const insets = useSafeAreaInsets();
   const { user, profile } = useAuth();
 
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -305,7 +307,12 @@ export default function BookingNegotiationScreen() {
       />
 
       {!isFinalized && (
-        <View style={styles.composer}>
+        <View
+          style={[
+            styles.composer,
+            { paddingBottom: Math.max(insets.bottom, 18) + 8 },
+          ]}
+        >
           <TextInput
             style={styles.offerInput}
             placeholder="Counter-offer ₹ (optional)"

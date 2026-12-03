@@ -176,7 +176,7 @@ export default function JamDetailScreen() {
         </View>
       </ScrollView>
 
-      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 14) }]}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 22) + 10 }]}>
         <View>
           <Text style={styles.bottomLabel}>Entry</Text>
           <Text style={styles.bottomVal}>{jam.fee_split}</Text>

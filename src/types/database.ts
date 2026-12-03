@@ -49,6 +49,7 @@ export interface Profile {
   city: string;
   bio: string;
   avatar_url: string | null;
+  last_active_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -70,6 +71,7 @@ export interface Artist {
   avatar_url: string | null;
   is_available: boolean;
   is_demo: boolean;
+  last_active_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -288,6 +290,8 @@ export interface CollabRequest {
   updated_at: string;
 }
 
+export type DirectMessageType = 'text' | 'image' | 'audio' | 'drop_share';
+
 export interface DirectMessage {
   id: string;
   sender_id: string;
@@ -295,6 +299,10 @@ export interface DirectMessage {
   sender_name: string;
   recipient_name: string;
   body: string;
+  message_type?: DirectMessageType;
+  media_url?: string | null;
+  media_title?: string | null;
+  drop_id?: string | null;
   collab_id: string | null;
   is_read: boolean;
   created_at: string;
@@ -306,6 +314,7 @@ export interface ChatThreadSummary {
   otherArtistId: string | null;
   otherCategory: string | null;
   otherAvatarUrl: string | null;
+  otherLastActiveAt: string | null;
   lastMessage: string;
   lastTimestamp: string;
   unreadCount: number;

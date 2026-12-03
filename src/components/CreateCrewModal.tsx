@@ -12,6 +12,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors } from '@/theme/colors';
 
 interface CreateCrewModalProps {
@@ -32,6 +33,7 @@ export function CreateCrewModal({
   onClose,
   onSubmit,
 }: CreateCrewModalProps) {
+  const insets = useSafeAreaInsets();
   const [name, setName] = useState('');
   const [city, setCity] = useState(defaultCity || 'Bengaluru');
   const [vibe, setVibe] = useState('Hip-Hop & Cypher');
@@ -66,7 +68,12 @@ export function CreateCrewModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.overlay}
       >
-        <View style={styles.sheet}>
+        <View
+          style={[
+            styles.sheet,
+            { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+          ]}
+        >
           <View style={styles.header}>
             <View>
               <Text style={styles.title}>Start a Music Crew / Squad</Text>

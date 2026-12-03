@@ -15,7 +15,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArtistCard } from '@/components/ArtistCard';
 import { CityFilterModal } from '@/components/CityFilterModal';
 import { CreateCrewModal } from '@/components/CreateCrewModal';
@@ -98,12 +98,11 @@ const VIBE_CARDS = [
 
 export default function GullyFeedScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const {
     user,
     profile,
     myArtist,
-    journey,
-    unreadInboxCount,
     guestMode,
     exitGuestMode,
     refreshProfile,
@@ -500,20 +499,6 @@ export default function GullyFeedScreen() {
               color={Colors.textBright}
             />
           </Pressable>
-          {user && (
-            <Pressable
-              style={styles.iconBtn}
-              onPress={() => router.push('/(tabs)/bookings?tab=messages')}
-              hitSlop={8}
-            >
-              <Ionicons
-                name="chatbubble-ellipses-outline"
-                size={21}
-                color={Colors.textBright}
-              />
-              {unreadInboxCount > 0 && <View style={styles.msgDot} />}
-            </Pressable>
-          )}
           <Pressable
             style={styles.hostMiniBtn}
             onPress={() => (user ? setHostJamOpen(true) : requireLogin())}
@@ -592,7 +577,7 @@ export default function GullyFeedScreen() {
             ]}
             numberOfLines={1}
           >
-            Filter: {selectedCity}
+            {selectedCity}
           </Text>
           <Ionicons
             name="chevron-down"
@@ -733,42 +718,6 @@ export default function GullyFeedScreen() {
               </Pressable>
             ))}
           </View>
-
-          <Pressable
-            style={styles.riseStrip}
-            onPress={() => router.push('/(tabs)/studio')}
-          >
-            <View style={styles.riseTop}>
-              <Text style={styles.riseKicker}>APNA TIME AAYEGA • YOUR RISE</Text>
-              <Text style={styles.riseStage}>{journey.completedCount}/4</Text>
-            </View>
-            <View style={styles.riseSteps}>
-              {[
-                { label: 'Drop', done: journey.streetDone },
-                { label: 'Co-Sign', done: journey.coSignedDone },
-                { label: 'Crew', done: journey.crewStudioDone },
-                { label: 'Stage', done: journey.mainStageDone },
-              ].map((s, idx) => (
-                <View key={s.label} style={styles.riseStepItem}>
-                  <View
-                    style={[
-                      styles.risePill,
-                      s.done && { backgroundColor: Colors.primary },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.risePillText,
-                        s.done && { color: Colors.black },
-                      ]}
-                    >
-                      {idx + 1}. {s.label}
-                    </Text>
-                  </View>
-                </View>
-              ))}
-            </View>
-          </Pressable>
 
           <View style={[styles.sectionHeader, { marginTop: 20 }]}>
             <Text style={styles.sectionTitle}>Explore by Vibe</Text>
@@ -1065,7 +1014,12 @@ export default function GullyFeedScreen() {
 
       <Modal visible={Boolean(commentDrop)} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
-          <View style={styles.commentSheet}>
+          <View
+            style={[
+              styles.commentSheet,
+              { paddingBottom: Math.max(insets.bottom, 20) + 12 },
+            ]}
+          >
             <View style={styles.commentHead}>
               <Text style={styles.commentTitle} numberOfLines={1}>
                 {`Props on "${commentDrop?.title ?? ''}"`}
@@ -1292,25 +1246,6 @@ const styles = StyleSheet.create({
   quickMeta: { flex: 1, minWidth: 0 },
   quickTitle: { color: Colors.textBright, fontSize: 12, fontWeight: '800' },
   quickSub: { color: Colors.textMuted, fontSize: 10, marginTop: 1 },
-  riseStrip: {
-    marginTop: 14,
-    backgroundColor: Colors.surface,
-    borderRadius: 14,
-    padding: 12,
-    gap: 10,
-  },
-  riseTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  riseKicker: { color: Colors.primary, fontSize: 10, fontWeight: '900', letterSpacing: 0.8 },
-  riseStage: { color: Colors.volt, fontSize: 12, fontWeight: '900' },
-  riseSteps: { flexDirection: 'row', gap: 6 },
-  riseStepItem: { flex: 1 },
-  risePill: {
-    backgroundColor: Colors.surfaceElevated,
-    borderRadius: 999,
-    paddingVertical: 6,
-    alignItems: 'center',
-  },
-  risePillText: { color: Colors.textSecondary, fontSize: 10, fontWeight: '800' },
   vibeRow: { gap: 10, paddingRight: 8 },
   vibeCard: {
     width: 138,

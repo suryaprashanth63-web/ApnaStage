@@ -37,7 +37,7 @@ import {
   giveArtistCoSign,
   toggleArtistFollow,
 } from '@/services/stageService';
-import { Colors, formatINR } from '@/theme/colors';
+import { Colors, formatActiveStatus, formatINR } from '@/theme/colors';
 import { getArtistElementImage } from '@/theme/media';
 import { Artist, ArtistMedia, CoSign, JourneyProgress } from '@/types/database';
 
@@ -132,6 +132,10 @@ export default function ArtistDetailScreen() {
   }
 
   const isOwnProfile = Boolean(user && artist.user_id === user.id);
+  const activeStatus = formatActiveStatus(
+    artist.last_active_at,
+    artist.updated_at
+  );
 
   const requireAuth = (reason: string): boolean => {
     if (user && profile) return true;
@@ -304,19 +308,51 @@ export default function ArtistDetailScreen() {
         ]}
       >
         <View style={styles.heroCenter}>
-          <Image
-            source={{
-              uri: getArtistElementImage(
-                artist.category,
-                artist.avatar_url || artist.cover_url,
-                artist.id
-              ),
-            }}
-            style={styles.artwork}
-          />
+          <View style={styles.artworkWrap}>
+            <Image
+              source={{
+                uri: getArtistElementImage(
+                  artist.category,
+                  artist.avatar_url || artist.cover_url,
+                  artist.id
+                ),
+              }}
+              style={styles.artwork}
+            />
+            <View
+              style={[
+                styles.presenceRing,
+                {
+                  backgroundColor: activeStatus.isOnline
+                    ? Colors.success
+                    : Colors.textMuted,
+                },
+              ]}
+            />
+          </View>
           <View style={styles.nameBadgeRow}>
             <Text style={styles.name}>{artist.stage_name}</Text>
             <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
+          </View>
+          <View style={styles.presencePill}>
+            <View
+              style={[
+                styles.presenceDot,
+                {
+                  backgroundColor: activeStatus.isOnline
+                    ? Colors.success
+                    : Colors.textMuted,
+                },
+              ]}
+            />
+            <Text
+              style={[
+                styles.presenceText,
+                activeStatus.isOnline && { color: Colors.success },
+              ]}
+            >
+              {activeStatus.label}
+            </Text>
           </View>
           {followStats.followsYou && !isOwnProfile && (
             <View style={styles.followsYouPill}>
@@ -598,7 +634,12 @@ export default function ArtistDetailScreen() {
 
       <Modal visible={coSignOpen} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
-          <View style={styles.coSignSheet}>
+          <View
+            style={[
+              styles.coSignSheet,
+              { paddingBottom: Math.max(insets.bottom, 26) + 12 },
+            ]}
+          >
             <Text style={styles.coSignTitle}>Co-Sign {artist.stage_name}</Text>
             <Text style={styles.coSignSub}>
               Give a public shoutout to boost them into Stage 2 (Recognized Talent).
@@ -648,14 +689,47 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 6,
   },
+  artworkWrap: {
+    position: 'relative',
+    marginBottom: 12,
+  },
   artwork: {
     width: 128,
     height: 128,
     borderRadius: 64,
     backgroundColor: Colors.surfaceElevated,
-    marginBottom: 12,
     borderWidth: 2,
     borderColor: Colors.primary,
+  },
+  presenceRing: {
+    position: 'absolute',
+    right: 6,
+    bottom: 6,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 3,
+    borderColor: Colors.background,
+  },
+  presencePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    marginTop: 5,
+    backgroundColor: Colors.surface,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  presenceDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+  },
+  presenceText: {
+    color: Colors.textMuted,
+    fontSize: 11,
+    fontWeight: '700',
   },
   nameBadgeRow: {
     flexDirection: 'row',
