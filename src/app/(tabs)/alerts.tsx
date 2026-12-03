@@ -98,20 +98,13 @@ export default function AlertsScreen() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.topAction}>
-        <Pressable
-          style={styles.dmShortcutPill}
-          onPress={() => router.push('/(tabs)/messages')}
-        >
-          <Ionicons name="paper-plane-outline" size={14} color={Colors.primary} />
-          <Text style={styles.dmShortcutText}>Direct Messages</Text>
-        </Pressable>
-        {items.some((n) => !n.is_read) && (
+      {items.some((n) => !n.is_read) && (
+        <View style={styles.topAction}>
           <Pressable onPress={handleMarkAll}>
             <Text style={styles.markAllText}>Mark all as read</Text>
           </Pressable>
-        )}
-      </View>
+        </View>
+      )}
 
       {loading ? (
         <View style={styles.center}>
@@ -186,23 +179,7 @@ const styles = StyleSheet.create({
   topAction: {
     paddingHorizontal: 18,
     paddingVertical: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  dmShortcutPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: Colors.primarySoft,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-  },
-  dmShortcutText: {
-    color: Colors.primary,
-    fontSize: 12,
-    fontWeight: '800',
+    alignItems: 'flex-end',
   },
   markAllText: {
     color: Colors.primaryLight,
