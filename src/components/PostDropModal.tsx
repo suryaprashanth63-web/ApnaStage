@@ -25,7 +25,6 @@ const DROP_TYPES: DropType[] = [
   'beatbox',
   'vocal',
   'beat',
-  'dance',
   'poetry',
 ];
 

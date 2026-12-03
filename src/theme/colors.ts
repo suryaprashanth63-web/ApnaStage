@@ -49,7 +49,6 @@ export const ARTIST_CATEGORIES = [
   'Singer',
   'Producer / Beatmaker',
   'Live Band',
-  'Dancer',
   'DJ',
   'Spoken Word',
 ] as const;
@@ -58,10 +57,16 @@ export const JAM_TYPES = [
   'All',
   'Beatbox',
   'Cypher',
-  'Acoustic Jam',
   'Beat Session',
-  'Dance Circle',
   'Band Practice',
+] as const;
+
+export const COLLAB_TYPES = [
+  'Feature / Verse',
+  'Beat / Stem Swap',
+  'Cypher / Live Reel',
+  'Studio Session',
+  'Duo Battle / Set',
 ] as const;
 
 export const CHANCE_TYPES = [
@@ -80,6 +85,11 @@ export const CITIES = [
   'Delhi',
   'Hyderabad',
   'Pune',
+  'Chennai',
+  'Kolkata',
+  'Chandigarh',
+  'Jaipur',
+  'Kochi',
 ] as const;
 
 export function formatINR(amount: number): string {

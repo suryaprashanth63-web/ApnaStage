@@ -51,7 +51,7 @@ export default function JamDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    loadJam();
+    Promise.resolve().then(() => loadJam());
   }, [loadJam]);
 
   if (loading) {
@@ -157,7 +157,7 @@ export default function JamDetailScreen() {
         </View>
 
         <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Who's Coming ({participants.length})</Text>
+          <Text style={styles.sectionTitle}>Who&apos;s Coming ({participants.length})</Text>
           {participants.length === 0 ? (
             <Text style={styles.notes}>
               Host + early jammers are locked in. Grab the next open spot!

@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { CityFilterModal } from '@/components/CityFilterModal';
 import { HostChanceModal } from '@/components/HostChanceModal';
 import { HostJamModal } from '@/components/HostJamModal';
 import { SetupBanner } from '@/components/SetupBanner';
@@ -28,7 +29,7 @@ import {
   fetchStageChances,
   fetchVenues,
 } from '@/services/stageService';
-import { CHANCE_TYPES, CITIES, Colors, formatINR } from '@/theme/colors';
+import { CHANCE_TYPES, Colors, formatINR } from '@/theme/colors';
 import { getChanceCover, getVenueCover } from '@/theme/media';
 import { ChanceType, StageChance, Venue } from '@/types/database';
 
@@ -38,6 +39,7 @@ export default function StagesAndSpotsScreen() {
 
   const [mode, setMode] = useState<'chances' | 'venues'>('chances');
   const [selectedCity, setSelectedCity] = useState<string>('All Cities');
+  const [cityFilterOpen, setCityFilterOpen] = useState(false);
   const [chanceFilter, setChanceFilter] = useState<string>('All');
   const [chances, setChances] = useState<StageChance[]>([]);
   const [venues, setVenues] = useState<Venue[]>([]);
@@ -190,27 +192,33 @@ export default function StagesAndSpotsScreen() {
         </Pressable>
       </View>
 
-      <View style={styles.cityStripWrap}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.cityRow}
+      <View style={styles.filterBar}>
+        <Pressable
+          style={[
+            styles.locationFilterBtn,
+            selectedCity !== 'All Cities' && styles.locationFilterBtnActive,
+          ]}
+          onPress={() => setCityFilterOpen(true)}
         >
-          {CITIES.map((city) => {
-            const active = selectedCity === city;
-            return (
-              <Pressable
-                key={city}
-                style={[styles.cityChip, active && styles.cityChipActive]}
-                onPress={() => setSelectedCity(city)}
-              >
-                <Text style={[styles.cityText, active && styles.cityTextActive]}>
-                  {city}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+          <Ionicons
+            name="options-outline"
+            size={14}
+            color={selectedCity !== 'All Cities' ? Colors.black : Colors.primary}
+          />
+          <Text
+            style={[
+              styles.locationFilterText,
+              selectedCity !== 'All Cities' && styles.locationFilterTextActive,
+            ]}
+          >
+            Filter: {selectedCity}
+          </Text>
+          <Ionicons
+            name="chevron-down"
+            size={14}
+            color={selectedCity !== 'All Cities' ? Colors.black : Colors.textSecondary}
+          />
+        </Pressable>
       </View>
 
       {mode === 'chances' && (
@@ -449,6 +457,12 @@ export default function StagesAndSpotsScreen() {
           </View>
         </View>
       </Modal>
+      <CityFilterModal
+        visible={cityFilterOpen}
+        selectedCity={selectedCity}
+        onSelect={setSelectedCity}
+        onClose={() => setCityFilterOpen(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -491,17 +505,24 @@ const styles = StyleSheet.create({
     borderRadius: 99,
     marginTop: 6,
   },
-  cityStripWrap: { paddingVertical: 10 },
-  cityRow: { paddingHorizontal: 16, gap: 7 },
-  cityChip: {
+  filterBar: { paddingHorizontal: 16, paddingVertical: 10, alignItems: 'flex-start' },
+  locationFilterBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     backgroundColor: Colors.surfaceElevated,
-    paddingHorizontal: 11,
-    paddingVertical: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
     borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
-  cityChipActive: { backgroundColor: Colors.textBright },
-  cityText: { color: Colors.textSecondary, fontSize: 11, fontWeight: '700' },
-  cityTextActive: { color: Colors.black, fontWeight: '800' },
+  locationFilterBtnActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  locationFilterText: { color: Colors.textBright, fontSize: 12, fontWeight: '800' },
+  locationFilterTextActive: { color: Colors.black },
   filterWrap: { marginBottom: 6 },
   filterRow: { paddingHorizontal: 16, gap: 8 },
   chip: {

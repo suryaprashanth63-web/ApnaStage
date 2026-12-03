@@ -53,7 +53,7 @@ export default function BookingNegotiationScreen() {
   }, [id]);
 
   useEffect(() => {
-    loadData();
+    Promise.resolve().then(() => loadData());
   }, [loadData]);
 
   useEffect(() => {

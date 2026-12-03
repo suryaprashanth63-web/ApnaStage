@@ -16,6 +16,7 @@ import {
   View,
 } from 'react-native';
 import { AudioRecorderBox } from '@/components/AudioRecorderBox';
+import { FollowListModal } from '@/components/FollowListModal';
 import { JourneyLadder } from '@/components/JourneyLadder';
 import { SetupBanner } from '@/components/SetupBanner';
 import { useAuth } from '@/context/AuthContext';
@@ -24,6 +25,11 @@ import {
   addArtistMedia,
   deleteArtistMedia,
   fetchArtistMedia,
+  fetchFollowerProfiles,
+  fetchFollowingProfiles,
+  fetchFollowStats,
+  FollowPersonItem,
+  FollowStats,
   uploadImageToStorage,
   upsertMyArtistProfile,
   upsertProfile,
@@ -58,11 +64,23 @@ export default function StudioAndJourneyScreen() {
     profile,
     myArtist,
     journey,
+    unreadInboxCount,
     refreshProfile,
     signOut,
     exitGuestMode,
   } = useAuth();
   const { currentDrop, isPlaying, isBuffering, playCustomAudio } = usePlayer();
+
+  const [followStats, setFollowStats] = useState<FollowStats>({
+    followersCount: 0,
+    followingCount: 0,
+    isFollowing: false,
+    followsYou: false,
+  });
+  const [followModalOpen, setFollowModalOpen] = useState(false);
+  const [followModalTitle, setFollowModalTitle] = useState('');
+  const [followListLoading, setFollowListLoading] = useState(false);
+  const [followPeople, setFollowPeople] = useState<FollowPersonItem[]>([]);
 
   const [fullName, setFullName] = useState('');
   const [city, setCity] = useState('');
@@ -88,30 +106,57 @@ export default function StudioAndJourneyScreen() {
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
   useEffect(() => {
-    if (profile) {
-      setFullName(profile.full_name);
-      setCity(profile.city);
-      setOrgBio(profile.bio);
-      if (!myArtist) {
-        setAvatarUrl(profile.avatar_url ?? null);
-      }
+    if (user) {
+      fetchFollowStats(user.id, user.id)
+        .then(setFollowStats)
+        .catch(() => {});
     }
+    Promise.resolve().then(() => {
+      if (profile) {
+        setFullName(profile.full_name);
+        setCity(profile.city);
+        setOrgBio(profile.bio);
+        if (!myArtist) {
+          setAvatarUrl(profile.avatar_url ?? null);
+        }
+      }
+      if (myArtist) {
+        setStageName(myArtist.stage_name);
+        setCategory(myArtist.category);
+        setGenresText(myArtist.genres.join(', '));
+        setTagline(myArtist.tagline);
+        setBio(myArtist.bio);
+        setBasePrice(String(myArtist.base_price));
+        setPriceLabel(myArtist.price_label);
+        setIsAvailable(myArtist.is_available);
+        setCoverUrl(myArtist.cover_url);
+        setAvatarUrl(myArtist.avatar_url || profile?.avatar_url || null);
+      }
+    });
     if (myArtist) {
-      setStageName(myArtist.stage_name);
-      setCategory(myArtist.category);
-      setGenresText(myArtist.genres.join(', '));
-      setTagline(myArtist.tagline);
-      setBio(myArtist.bio);
-      setBasePrice(String(myArtist.base_price));
-      setPriceLabel(myArtist.price_label);
-      setIsAvailable(myArtist.is_available);
-      setCoverUrl(myArtist.cover_url);
-      setAvatarUrl(myArtist.avatar_url || profile?.avatar_url || null);
       fetchArtistMedia(myArtist.id)
         .then(setMedia)
         .catch(() => {});
     }
-  }, [profile, myArtist]);
+  }, [user, profile, myArtist]);
+
+  const openMyFollowList = async (kind: 'followers' | 'following') => {
+    if (!user) return;
+    setFollowModalTitle(kind === 'followers' ? 'Your Followers' : 'People You Follow');
+    setFollowModalOpen(true);
+    setFollowListLoading(true);
+    try {
+      const rows =
+        kind === 'followers'
+          ? await fetchFollowerProfiles(user.id)
+          : await fetchFollowingProfiles(user.id);
+      setFollowPeople(rows);
+    } catch {
+      setFollowPeople([]);
+    } finally {
+      setFollowListLoading(false);
+    }
+  };
 
   if (!user || !profile) {
     return (
@@ -409,6 +454,34 @@ export default function StudioAndJourneyScreen() {
         <Pressable style={styles.logoutBtn} onPress={signOut}>
           <Ionicons name="log-out-outline" size={18} color={Colors.danger} />
           <Text style={styles.logoutText}>Sign Out</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.socialStatsCard}>
+        <Pressable
+          style={styles.socialStatCol}
+          onPress={() => openMyFollowList('followers')}
+        >
+          <Text style={styles.socialStatVal}>{followStats.followersCount}</Text>
+          <Text style={styles.socialStatLbl}>Followers</Text>
+        </Pressable>
+        <View style={styles.socialDivider} />
+        <Pressable
+          style={styles.socialStatCol}
+          onPress={() => openMyFollowList('following')}
+        >
+          <Text style={styles.socialStatVal}>{followStats.followingCount}</Text>
+          <Text style={styles.socialStatLbl}>Following</Text>
+        </Pressable>
+        <View style={styles.socialDivider} />
+        <Pressable
+          style={styles.socialStatCol}
+          onPress={() => router.push('/(tabs)/bookings?tab=collabs')}
+        >
+          <Text style={[styles.socialStatVal, { color: Colors.primary }]}>
+            {unreadInboxCount}
+          </Text>
+          <Text style={styles.socialStatLbl}>Collabs / DMs</Text>
         </Pressable>
       </View>
 
@@ -822,8 +895,21 @@ export default function StudioAndJourneyScreen() {
               );
             })}
           </View>
-        </>
-      )}
+          </>
+        )}
+      <FollowListModal
+        visible={followModalOpen}
+        title={followModalTitle}
+        people={followPeople}
+        loading={followListLoading}
+        onClose={() => setFollowModalOpen(false)}
+        onPressProfile={(person) => {
+          if (person.artistId) router.push(`/artist/${person.artistId}`);
+        }}
+        onPressMessage={(person) => {
+          router.push(`/chat/${person.userId}`);
+        }}
+      />
     </ScrollView>
   );
 }
@@ -886,6 +972,19 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   logoutText: { color: Colors.danger, fontWeight: '700', fontSize: 12 },
+  socialStatsCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+    borderRadius: 14,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: Colors.borderSubtle,
+  },
+  socialStatCol: { flex: 1, alignItems: 'center', gap: 2 },
+  socialStatVal: { color: Colors.ghost, fontSize: 17, fontWeight: '900' },
+  socialStatLbl: { color: Colors.textMuted, fontSize: 11, fontWeight: '700' },
+  socialDivider: { width: 1, height: 24, backgroundColor: Colors.borderSubtle },
   sectionCard: {
     backgroundColor: Colors.surface,
     borderRadius: 16,

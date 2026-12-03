@@ -14,15 +14,12 @@ export type DropType =
   | 'beatbox'
   | 'vocal'
   | 'beat'
-  | 'dance'
   | 'poetry';
 
 export type JamType =
   | 'Beatbox'
   | 'Cypher'
-  | 'Acoustic Jam'
   | 'Beat Session'
-  | 'Dance Circle'
   | 'Band Practice';
 
 export type VenueType =
@@ -249,10 +246,69 @@ export interface NotificationItem {
   id: string;
   user_id: string;
   booking_id: string | null;
+  link_route?: string | null;
   title: string;
   body: string;
   is_read: boolean;
   created_at: string;
+}
+
+export interface ArtistFollow {
+  follower_id: string;
+  following_user_id: string;
+  following_artist_id: string;
+  created_at: string;
+}
+
+export type CollabType =
+  | 'Feature / Verse'
+  | 'Beat / Stem Swap'
+  | 'Cypher / Live Reel'
+  | 'Studio Session'
+  | 'Duo Battle / Set';
+
+export type CollabStatus = 'pending' | 'accepted' | 'declined' | 'completed';
+
+export interface CollabRequest {
+  id: string;
+  sender_user_id: string;
+  sender_name: string;
+  sender_artist_id: string | null;
+  recipient_user_id: string;
+  recipient_artist_id: string;
+  recipient_name: string;
+  collab_type: CollabType;
+  project_title: string;
+  sender_contribution: string;
+  split_terms: string;
+  reference_url: string | null;
+  pitch_notes: string;
+  status: CollabStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DirectMessage {
+  id: string;
+  sender_id: string;
+  recipient_id: string;
+  sender_name: string;
+  recipient_name: string;
+  body: string;
+  collab_id: string | null;
+  is_read: boolean;
+  created_at: string;
+}
+
+export interface ChatThreadSummary {
+  otherUserId: string;
+  otherName: string;
+  otherArtistId: string | null;
+  otherCategory: string | null;
+  otherAvatarUrl: string | null;
+  lastMessage: string;
+  lastTimestamp: string;
+  unreadCount: number;
 }
 
 export interface JourneyProgress {

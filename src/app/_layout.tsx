@@ -62,6 +62,10 @@ function RootNavigator() {
         name="booking/[id]"
         options={{ title: 'Booking & Negotiation', headerBackTitle: 'Back' }}
       />
+      <Stack.Screen
+        name="chat/[userId]"
+        options={{ title: 'Direct Message', headerBackTitle: 'Back' }}
+      />
     </Stack>
   );
 }

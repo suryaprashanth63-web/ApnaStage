@@ -6,6 +6,7 @@ import {
   fetchMyJourneyProgress,
   fetchNotifications,
   fetchProfile,
+  fetchUnreadInboxCount,
   upsertMyArtistProfile,
   upsertProfile,
 } from '@/services/stageService';
@@ -28,6 +29,7 @@ interface AuthContextValue {
   journey: JourneyProgress;
   loading: boolean;
   unreadCount: number;
+  unreadInboxCount: number;
   guestMode: boolean;
   enterGuestMode: () => void;
   exitGuestMode: () => void;
@@ -54,8 +56,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [myArtist, setMyArtist] = useState<Artist | null>(null);
   const [journey, setJourney] = useState<JourneyProgress>(DEFAULT_JOURNEY);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadInboxCount, setUnreadInboxCount] = useState(0);
   const [guestMode, setGuestMode] = useState(false);
 
   const loadUserData = useCallback(async (activeSession: Session | null) => {
@@ -64,6 +67,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setMyArtist(null);
       setJourney(DEFAULT_JOURNEY);
       setUnreadCount(0);
+      setUnreadInboxCount(0);
       return;
     }
 
@@ -114,11 +118,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setMyArtist(null);
       }
 
-      const [notifs, jp] = await Promise.all([
+      const [notifs, jp, inboxCnt] = await Promise.all([
         fetchNotifications(uid),
         fetchMyJourneyProgress(uid, artist?.id ?? null),
+        fetchUnreadInboxCount(uid),
       ]);
       setUnreadCount(notifs.filter((n) => !n.is_read).length);
+      setUnreadInboxCount(inboxCnt);
       setJourney(jp);
     } catch (err) {
       console.warn('Error loading user profile:', err);
@@ -127,7 +133,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
-      setLoading(false);
       return;
     }
 
@@ -165,11 +170,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshUnreadCount = useCallback(async () => {
     if (!session?.user || !isSupabaseConfigured) {
       setUnreadCount(0);
+      setUnreadInboxCount(0);
       return;
     }
     try {
-      const notifs = await fetchNotifications(session.user.id);
+      const [notifs, inboxCnt] = await Promise.all([
+        fetchNotifications(session.user.id),
+        fetchUnreadInboxCount(session.user.id),
+      ]);
       setUnreadCount(notifs.filter((n) => !n.is_read).length);
+      setUnreadInboxCount(inboxCnt);
     } catch {
       // ignore transient error
     }
@@ -217,6 +227,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setMyArtist(null);
     setJourney(DEFAULT_JOURNEY);
     setUnreadCount(0);
+    setUnreadInboxCount(0);
   };
 
   return (
@@ -229,6 +240,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         journey,
         loading,
         unreadCount,
+        unreadInboxCount,
         guestMode,
         enterGuestMode: () => setGuestMode(true),
         exitGuestMode: () => setGuestMode(false),

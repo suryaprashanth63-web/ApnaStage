@@ -65,6 +65,8 @@ export default function AlertsScreen() {
     }
     if (item.booking_id) {
       router.push(`/booking/${item.booking_id}`);
+    } else if (item.link_route) {
+      router.push(item.link_route as never);
     }
   };
 

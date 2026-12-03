@@ -16,17 +16,26 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BookingRequestModal } from '@/components/BookingRequestModal';
+import { CollabRequestModal } from '@/components/CollabRequestModal';
+import { FollowListModal } from '@/components/FollowListModal';
 import { JourneyLadder } from '@/components/JourneyLadder';
 import { MiniPlayerBar } from '@/components/MiniPlayerBar';
 import { useAuth } from '@/context/AuthContext';
 import { isDirectAudioUrl, usePlayer } from '@/context/PlayerContext';
 import {
   createBookingRequest,
+  createCollabRequest,
   fetchArtistById,
   fetchArtistCoSigns,
   fetchArtistMedia,
+  fetchFollowerProfiles,
+  fetchFollowingProfiles,
+  fetchFollowStats,
   fetchMyJourneyProgress,
+  FollowPersonItem,
+  FollowStats,
   giveArtistCoSign,
+  toggleArtistFollow,
 } from '@/services/stageService';
 import { Colors, formatINR } from '@/theme/colors';
 import { getArtistElementImage } from '@/theme/media';
@@ -59,6 +68,19 @@ export default function ArtistDetailScreen() {
   const [shoutout, setShoutout] = useState('');
   const [coSigning, setCoSigning] = useState(false);
 
+  const [followStats, setFollowStats] = useState<FollowStats>({
+    followersCount: 0,
+    followingCount: 0,
+    isFollowing: false,
+    followsYou: false,
+  });
+  const [followBusy, setFollowBusy] = useState(false);
+  const [collabOpen, setCollabOpen] = useState(false);
+  const [followListTitle, setFollowListTitle] = useState('');
+  const [followListOpen, setFollowListOpen] = useState(false);
+  const [followListLoading, setFollowListLoading] = useState(false);
+  const [followListPeople, setFollowListPeople] = useState<FollowPersonItem[]>([]);
+
   const loadArtistData = useCallback(async () => {
     if (!id) return;
     try {
@@ -72,21 +94,25 @@ export default function ArtistDetailScreen() {
       setCoSigns(cs);
 
       if (a) {
-        const jp = await fetchMyJourneyProgress(a.user_id, a.id);
+        const [jp, fStats] = await Promise.all([
+          fetchMyJourneyProgress(a.user_id, a.id),
+          fetchFollowStats(a.user_id, user?.id),
+        ]);
         setJourney({
           ...jp,
           coSignedDone: jp.coSignedDone || cs.length > 0,
         });
+        setFollowStats(fStats);
       }
     } catch (err) {
       console.warn('Error loading artist:', err);
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => {
-    loadArtistData();
+    Promise.resolve().then(() => loadArtistData());
   }, [loadArtistData]);
 
   if (loading) {
@@ -106,6 +132,84 @@ export default function ArtistDetailScreen() {
   }
 
   const isOwnProfile = Boolean(user && artist.user_id === user.id);
+
+  const requireAuth = (reason: string): boolean => {
+    if (user && profile) return true;
+    Alert.alert('Sign in required', reason, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Sign In', onPress: exitGuestMode },
+    ]);
+    return false;
+  };
+
+  const handleToggleFollow = async () => {
+    if (!requireAuth('Sign in to follow this artist.')) return;
+    if (!user || !profile || isOwnProfile) return;
+    try {
+      setFollowBusy(true);
+      const nowFollowing = await toggleArtistFollow({
+        artist,
+        followerId: user.id,
+        followerName: profile.full_name,
+        currentlyFollowing: followStats.isFollowing,
+      });
+      setFollowStats((prev) => ({
+        ...prev,
+        isFollowing: nowFollowing,
+        followersCount: Math.max(
+          0,
+          prev.followersCount + (nowFollowing ? 1 : -1)
+        ),
+      }));
+    } catch (err: unknown) {
+      Alert.alert(
+        'Follow Error',
+        err instanceof Error ? err.message : 'Could not update follow.'
+      );
+    } finally {
+      setFollowBusy(false);
+    }
+  };
+
+  const handleOpenMessage = () => {
+    if (!requireAuth('Sign in to send a direct message.')) return;
+    if (!artist.user_id) {
+      Alert.alert('Unavailable', 'This user cannot receive messages yet.');
+      return;
+    }
+    if (isOwnProfile) {
+      router.push('/(tabs)/bookings?tab=messages');
+      return;
+    }
+    router.push(`/chat/${artist.user_id}`);
+  };
+
+  const handleOpenCollab = () => {
+    if (!requireAuth('Sign in to propose a collaboration.')) return;
+    if (isOwnProfile) {
+      Alert.alert('Your Profile', 'Open Activity -> Collabs to view incoming invites.');
+      return;
+    }
+    setCollabOpen(true);
+  };
+
+  const handleOpenFollowList = async (kind: 'followers' | 'following') => {
+    if (!artist.user_id) return;
+    setFollowListTitle(kind === 'followers' ? 'Followers' : 'Following');
+    setFollowListOpen(true);
+    setFollowListLoading(true);
+    try {
+      const list =
+        kind === 'followers'
+          ? await fetchFollowerProfiles(artist.user_id)
+          : await fetchFollowingProfiles(artist.user_id);
+      setFollowListPeople(list);
+    } catch {
+      setFollowListPeople([]);
+    } finally {
+      setFollowListLoading(false);
+    }
+  };
 
   const handleOpenBook = () => {
     if (!user || !profile) {
@@ -210,10 +314,78 @@ export default function ArtistDetailScreen() {
             }}
             style={styles.artwork}
           />
-          <Text style={styles.name}>{artist.stage_name}</Text>
+          <View style={styles.nameBadgeRow}>
+            <Text style={styles.name}>{artist.stage_name}</Text>
+            <Ionicons name="checkmark-circle" size={18} color={Colors.primary} />
+          </View>
+          {followStats.followsYou && !isOwnProfile && (
+            <View style={styles.followsYouPill}>
+              <Text style={styles.followsYouText}>Follows you</Text>
+            </View>
+          )}
           <Text style={styles.meta}>
             {artist.category}  |  {artist.city}  |  {formatINR(artist.base_price)} {artist.price_label}
           </Text>
+
+          <View style={styles.statsBar}>
+            <Pressable
+              style={styles.statCol}
+              onPress={() => handleOpenFollowList('followers')}
+            >
+              <Text style={styles.statValue}>{followStats.followersCount}</Text>
+              <Text style={styles.statLabel}>Followers</Text>
+            </Pressable>
+            <View style={styles.statDivider} />
+            <Pressable
+              style={styles.statCol}
+              onPress={() => handleOpenFollowList('following')}
+            >
+              <Text style={styles.statValue}>{followStats.followingCount}</Text>
+              <Text style={styles.statLabel}>Following</Text>
+            </Pressable>
+            <View style={styles.statDivider} />
+            <View style={styles.statCol}>
+              <Text style={styles.statValue}>{coSigns.length}</Text>
+              <Text style={styles.statLabel}>Co-Signs</Text>
+            </View>
+          </View>
+
+          {!isOwnProfile && (
+            <View style={styles.socialRow}>
+              <Pressable
+                style={[
+                  styles.followBtn,
+                  followStats.isFollowing && styles.followingBtn,
+                ]}
+                onPress={handleToggleFollow}
+                disabled={followBusy}
+              >
+                <Ionicons
+                  name={followStats.isFollowing ? 'checkmark' : 'person-add-outline'}
+                  size={15}
+                  color={followStats.isFollowing ? Colors.ghost : Colors.black}
+                />
+                <Text
+                  style={[
+                    styles.followBtnText,
+                    followStats.isFollowing && styles.followingBtnText,
+                  ]}
+                >
+                  {followStats.isFollowing ? 'Following' : 'Follow'}
+                </Text>
+              </Pressable>
+
+              <Pressable style={styles.socialBtn} onPress={handleOpenMessage}>
+                <Ionicons name="chatbubble-outline" size={15} color={Colors.ghost} />
+                <Text style={styles.socialBtnText}>Message</Text>
+              </Pressable>
+
+              <Pressable style={styles.collabBtn} onPress={handleOpenCollab}>
+                <Ionicons name="git-merge-outline" size={15} color={Colors.primary} />
+                <Text style={styles.collabBtnText}>Collab</Text>
+              </Pressable>
+            </View>
+          )}
 
           <View style={styles.actionPair}>
             <Pressable style={styles.coSignPill} onPress={handleOpenCoSign}>
@@ -226,7 +398,7 @@ export default function ArtistDetailScreen() {
             >
               <Ionicons name="calendar-outline" size={16} color={Colors.black} />
               <Text style={styles.bookPillText}>
-                {isOwnProfile ? 'Your Profile' : 'Book / Invite'}
+                {isOwnProfile ? 'Edit in Journey' : 'Book / Invite'}
               </Text>
             </Pressable>
           </View>
@@ -250,7 +422,7 @@ export default function ArtistDetailScreen() {
           <Text style={styles.sectionTitle}>Mentor & Scout Co-Signs ({coSigns.length})</Text>
           {coSigns.length === 0 ? (
             <Text style={styles.emptyMedia}>
-              No co-signs yet. Tap "Co-Sign" above if you spot raw potential!
+              No co-signs yet. Tap &quot;Co-Sign&quot; above if you spot raw potential!
             </Text>
           ) : (
             coSigns.map((cs) => (
@@ -259,7 +431,7 @@ export default function ArtistDetailScreen() {
                   <Text style={styles.coSignMentor}>{cs.mentor_name}</Text>
                   <Text style={styles.coSignBadge}>{cs.mentor_badge}</Text>
                 </View>
-                <Text style={styles.coSignQuote}>"{cs.shoutout}"</Text>
+                <Text style={styles.coSignQuote}>{`"${cs.shoutout}"`}</Text>
               </View>
             ))
           )}
@@ -383,6 +555,47 @@ export default function ArtistDetailScreen() {
         onSubmit={handleSubmitBooking}
       />
 
+      {user && profile && (
+        <CollabRequestModal
+          visible={collabOpen}
+          recipientArtist={artist}
+          senderUserId={user.id}
+          onClose={() => setCollabOpen(false)}
+          onSubmit={async (values) => {
+            await createCollabRequest({
+              senderUserId: user.id,
+              senderName: profile.full_name,
+              senderArtistId: null,
+              recipientArtist: artist,
+              ...values,
+            });
+            setCollabOpen(false);
+            Alert.alert(
+              'Collab Invite Sent!',
+              `Sent "${values.projectTitle}" to ${artist.stage_name}. Opening your DM thread now!`
+            );
+            if (artist.user_id) {
+              router.push(`/chat/${artist.user_id}`);
+            }
+          }}
+        />
+      )}
+
+      <FollowListModal
+        visible={followListOpen}
+        title={followListTitle}
+        people={followListPeople}
+        loading={followListLoading}
+        onClose={() => setFollowListOpen(false)}
+        onPressProfile={(person) => {
+          if (person.artistId) router.push(`/artist/${person.artistId}`);
+        }}
+        onPressMessage={(person) => {
+          if (!requireAuth('Sign in to send a message.')) return;
+          router.push(`/chat/${person.userId}`);
+        }}
+      />
+
       <Modal visible={coSignOpen} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
           <View style={styles.coSignSheet}>
@@ -436,11 +649,19 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   artwork: {
-    width: 176,
-    height: 176,
-    borderRadius: 24,
+    width: 128,
+    height: 128,
+    borderRadius: 64,
     backgroundColor: Colors.surfaceElevated,
-    marginBottom: 14,
+    marginBottom: 12,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+  },
+  nameBadgeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
   },
   name: {
     color: Colors.textBright,
@@ -448,6 +669,14 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     textAlign: 'center',
   },
+  followsYouPill: {
+    marginTop: 5,
+    backgroundColor: Colors.surfaceElevated,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  followsYouText: { color: Colors.textSecondary, fontSize: 11, fontWeight: '700' },
   meta: {
     color: Colors.mauve,
     fontSize: 13,
@@ -455,10 +684,74 @@ const styles = StyleSheet.create({
     marginTop: 5,
     textAlign: 'center',
   },
+  statsBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    backgroundColor: Colors.surface,
+    borderRadius: 14,
+    paddingVertical: 12,
+    marginTop: 14,
+    borderWidth: 1,
+    borderColor: Colors.borderSubtle,
+  },
+  statCol: { flex: 1, alignItems: 'center', gap: 2 },
+  statValue: { color: Colors.textBright, fontSize: 17, fontWeight: '900' },
+  statLabel: { color: Colors.textMuted, fontSize: 11, fontWeight: '700' },
+  statDivider: { width: 1, height: 26, backgroundColor: Colors.borderSubtle },
+  socialRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 12,
+    width: '100%',
+  },
+  followBtn: {
+    flex: 1.1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    backgroundColor: Colors.primary,
+    paddingVertical: 10,
+    borderRadius: 999,
+  },
+  followingBtn: {
+    backgroundColor: Colors.surfaceElevated,
+    borderWidth: 1,
+    borderColor: Colors.graphite,
+  },
+  followBtnText: { color: Colors.black, fontSize: 13, fontWeight: '900' },
+  followingBtnText: { color: Colors.ghost },
+  socialBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    backgroundColor: Colors.surfaceElevated,
+    borderWidth: 1,
+    borderColor: Colors.graphite,
+    paddingVertical: 10,
+    borderRadius: 999,
+  },
+  socialBtnText: { color: Colors.ghost, fontSize: 13, fontWeight: '800' },
+  collabBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    backgroundColor: Colors.primarySoft,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    paddingVertical: 10,
+    borderRadius: 999,
+  },
+  collabBtnText: { color: Colors.primary, fontSize: 13, fontWeight: '900' },
   actionPair: {
     flexDirection: 'row',
     gap: 12,
-    marginTop: 16,
+    marginTop: 10,
     width: '100%',
   },
   coSignPill: {

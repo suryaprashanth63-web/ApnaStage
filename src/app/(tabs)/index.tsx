@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArtistCard } from '@/components/ArtistCard';
+import { CityFilterModal } from '@/components/CityFilterModal';
 import { CreateCrewModal } from '@/components/CreateCrewModal';
 import { HostJamModal } from '@/components/HostJamModal';
 import { PostDropModal } from '@/components/PostDropModal';
@@ -34,6 +35,7 @@ import {
   fetchDropComments,
   fetchJams,
   fetchMyCrewIds,
+  fetchMyFollowingUserIds,
   fetchMyHypedDropIds,
   fetchMyJoinedJamIds,
   fetchRawDrops,
@@ -43,7 +45,7 @@ import {
   leaveJam,
   toggleDropHype,
 } from '@/services/stageService';
-import { ARTIST_CATEGORIES, CITIES, Colors, JAM_TYPES } from '@/theme/colors';
+import { ARTIST_CATEGORIES, Colors, JAM_TYPES } from '@/theme/colors';
 import { getArtistElementImage, getCrewCover, getDropCover, getJamCover } from '@/theme/media';
 import {
   Artist,
@@ -55,7 +57,7 @@ import {
 
 type FeedTab = 'foryou' | 'jams' | 'drops' | 'artists' | 'crews';
 
-const TABS: Array<{ key: FeedTab; label: string }> = [
+const TABS: { key: FeedTab; label: string }[] = [
   { key: 'foryou', label: 'For You' },
   { key: 'jams', label: 'Jams' },
   { key: 'drops', label: 'Drops' },
@@ -86,18 +88,11 @@ const VIBE_CARDS = [
       'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=400&q=80',
   },
   {
-    key: 'Acoustic Jam',
-    title: 'Acoustic',
-    color: '#14532D',
+    key: 'Band Practice',
+    title: 'Live Band',
+    color: '#3F2E56',
     image:
-      'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    key: 'Dance Circle',
-    title: 'Dance',
-    color: '#7F1D1D',
-    image:
-      'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=400&q=80',
   },
 ];
 
@@ -108,6 +103,7 @@ export default function GullyFeedScreen() {
     profile,
     myArtist,
     journey,
+    unreadInboxCount,
     guestMode,
     exitGuestMode,
     refreshProfile,
@@ -116,6 +112,9 @@ export default function GullyFeedScreen() {
 
   const [tab, setTab] = useState<FeedTab>('foryou');
   const [selectedCity, setSelectedCity] = useState<string>('All Cities');
+  const [cityFilterOpen, setCityFilterOpen] = useState(false);
+  const [feedScope, setFeedScope] = useState<'all' | 'following'>('all');
+  const [followingIds, setFollowingIds] = useState<string[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [jamFilter, setJamFilter] = useState<string>('All');
@@ -165,18 +164,21 @@ export default function GullyFeedScreen() {
         );
 
         if (user) {
-          const [jIds, hIds, cIds] = await Promise.all([
+          const [jIds, hIds, cIds, fIds] = await Promise.all([
             fetchMyJoinedJamIds(user.id),
             fetchMyHypedDropIds(user.id),
             fetchMyCrewIds(user.id),
+            fetchMyFollowingUserIds(user.id),
           ]);
           setJoinedJamIds(jIds);
           setHypedDropIds(hIds);
           setMyCrewIds(cIds);
+          setFollowingIds(fIds);
         } else {
           setJoinedJamIds([]);
           setHypedDropIds([]);
           setMyCrewIds([]);
+          setFollowingIds([]);
         }
       } catch (err) {
         console.warn('Error loading feed:', err);
@@ -429,6 +431,24 @@ export default function GullyFeedScreen() {
     );
   };
 
+  const visibleArtists =
+    feedScope === 'following' && user
+      ? artists.filter((a) => a.user_id && followingIds.includes(a.user_id))
+      : artists;
+
+  const visibleDrops =
+    feedScope === 'following' && user
+      ? drops.filter((d) => d.user_id && followingIds.includes(d.user_id))
+      : drops;
+
+  const extraCityNames = Array.from(
+    new Set([
+      ...artists.map((a) => a.city),
+      ...jams.map((j) => j.city),
+      ...drops.map((d) => d.city),
+    ])
+  );
+
   const quickActions = [
     {
       title: 'Jam Nearby',
@@ -480,6 +500,20 @@ export default function GullyFeedScreen() {
               color={Colors.textBright}
             />
           </Pressable>
+          {user && (
+            <Pressable
+              style={styles.iconBtn}
+              onPress={() => router.push('/(tabs)/bookings?tab=messages')}
+              hitSlop={8}
+            >
+              <Ionicons
+                name="chatbubble-ellipses-outline"
+                size={21}
+                color={Colors.textBright}
+              />
+              {unreadInboxCount > 0 && <View style={styles.msgDot} />}
+            </Pressable>
+          )}
           <Pressable
             style={styles.hostMiniBtn}
             onPress={() => (user ? setHostJamOpen(true) : requireLogin())}
@@ -538,27 +572,71 @@ export default function GullyFeedScreen() {
         </ScrollView>
       </View>
 
-      <View style={styles.cityStripWrap}>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.cityRow}
+      <View style={styles.filterBarRow}>
+        <Pressable
+          style={[
+            styles.locationFilterBtn,
+            selectedCity !== 'All Cities' && styles.locationFilterBtnActive,
+          ]}
+          onPress={() => setCityFilterOpen(true)}
         >
-          {CITIES.map((city) => {
-            const active = selectedCity === city;
-            return (
-              <Pressable
-                key={city}
-                style={[styles.cityChip, active && styles.cityChipActive]}
-                onPress={() => setSelectedCity(city)}
+          <Ionicons
+            name="options-outline"
+            size={14}
+            color={selectedCity !== 'All Cities' ? Colors.black : Colors.primary}
+          />
+          <Text
+            style={[
+              styles.locationFilterText,
+              selectedCity !== 'All Cities' && styles.locationFilterTextActive,
+            ]}
+            numberOfLines={1}
+          >
+            Filter: {selectedCity}
+          </Text>
+          <Ionicons
+            name="chevron-down"
+            size={14}
+            color={selectedCity !== 'All Cities' ? Colors.black : Colors.textSecondary}
+          />
+        </Pressable>
+
+        {user && (
+          <View style={styles.scopePills}>
+            <Pressable
+              style={[
+                styles.scopeChip,
+                feedScope === 'all' && styles.scopeChipActive,
+              ]}
+              onPress={() => setFeedScope('all')}
+            >
+              <Text
+                style={[
+                  styles.scopeChipText,
+                  feedScope === 'all' && styles.scopeChipTextActive,
+                ]}
               >
-                <Text style={[styles.cityText, active && styles.cityTextActive]}>
-                  {city}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+                All Users
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[
+                styles.scopeChip,
+                feedScope === 'following' && styles.scopeChipActive,
+              ]}
+              onPress={() => setFeedScope('following')}
+            >
+              <Text
+                style={[
+                  styles.scopeChipText,
+                  feedScope === 'following' && styles.scopeChipTextActive,
+                ]}
+              >
+                Following ({followingIds.length})
+              </Text>
+            </Pressable>
+          </View>
+        )}
       </View>
 
       {tab === 'jams' && (
@@ -756,44 +834,66 @@ export default function GullyFeedScreen() {
           </ScrollView>
 
           <View style={[styles.sectionHeader, { marginTop: 22 }]}>
-            <Text style={styles.sectionTitle}>Artists & Beatboxers</Text>
+            <Text style={styles.sectionTitle}>
+              {feedScope === 'following' ? 'Following Artists' : 'Artists on ApnaStage'}
+            </Text>
             <Pressable onPress={() => setTab('artists')}>
               <Text style={styles.seeAll}>See All</Text>
             </Pressable>
           </View>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.artistCircleRow}
-          >
-            {artists.slice(0, 8).map((a) => (
-              <Pressable
-                key={a.id}
-                style={styles.artistCircleItem}
-                onPress={() => router.push(`/artist/${a.id}`)}
-              >
-                <Image
-                  source={{
-                    uri: getArtistElementImage(
-                      a.category,
-                      a.avatar_url || a.cover_url,
-                      a.id
-                    ),
-                  }}
-                  style={styles.artistCircleImg}
-                />
-                <View style={styles.verifiedRow}>
-                  <Text style={styles.artistCircleName} numberOfLines={1}>
-                    {a.stage_name}
+          {visibleArtists.length === 0 ? (
+            <View style={styles.emptyFeedBox}>
+              <Text style={styles.emptyFeedText}>
+                {feedScope === 'following'
+                  ? 'You are not following anyone yet. Switch to "All Users" to discover & follow real artists.'
+                  : 'No real artist profiles found for this filter yet.'}
+              </Text>
+              {feedScope === 'following' && (
+                <Pressable
+                  style={styles.emptyFeedBtn}
+                  onPress={() => setFeedScope('all')}
+                >
+                  <Text style={styles.emptyFeedBtnText}>Discover App Artists</Text>
+                </Pressable>
+              )}
+            </View>
+          ) : (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.artistCircleRow}
+            >
+              {visibleArtists.slice(0, 12).map((a) => (
+                <Pressable
+                  key={a.id}
+                  style={styles.artistCircleItem}
+                  onPress={() => router.push(`/artist/${a.id}`)}
+                >
+                  <Image
+                    source={{
+                      uri: getArtistElementImage(
+                        a.category,
+                        a.avatar_url || a.cover_url,
+                        a.id
+                      ),
+                    }}
+                    style={styles.artistCircleImg}
+                  />
+                  <View style={styles.verifiedRow}>
+                    <Text style={styles.artistCircleName} numberOfLines={1}>
+                      {a.stage_name}
+                    </Text>
+                    <Ionicons name="checkmark-circle" size={12} color={Colors.primary} />
+                  </View>
+                  <Text style={styles.artistCircleRole} numberOfLines={1}>
+                    {a.user_id && followingIds.includes(a.user_id)
+                      ? 'Following'
+                      : a.category}
                   </Text>
-                  <Ionicons name="checkmark-circle" size={12} color={Colors.primary} />
-                </View>
-                <Text style={styles.artistCircleRole} numberOfLines={1}>
-                  {a.category}
-                </Text>
-              </Pressable>
-            ))}
-          </ScrollView>
+                </Pressable>
+              ))}
+            </ScrollView>
+          )}
 
           <View style={[styles.sectionHeader, { marginTop: 22 }]}>
             <Text style={styles.sectionTitle}>Raw Drops (Tap to Play)</Text>
@@ -801,7 +901,17 @@ export default function GullyFeedScreen() {
               <Text style={styles.seeAll}>See All</Text>
             </Pressable>
           </View>
-          <View>{drops.slice(0, 5).map(renderDropRow)}</View>
+          <View>
+            {visibleDrops.length === 0 ? (
+              <Text style={styles.emptyFeedText}>
+                {feedScope === 'following'
+                  ? 'No drops from artists you follow yet.'
+                  : 'No raw drops posted for this filter yet.'}
+              </Text>
+            ) : (
+              visibleDrops.slice(0, 5).map(renderDropRow)
+            )}
+          </View>
         </ScrollView>
       ) : (
         <FlatList
@@ -809,9 +919,9 @@ export default function GullyFeedScreen() {
             tab === 'jams'
               ? (jams as unknown[])
               : tab === 'drops'
-              ? (drops as unknown[])
+              ? (visibleDrops as unknown[])
               : tab === 'artists'
-              ? (artists as unknown[])
+              ? (visibleArtists as unknown[])
               : (crews as unknown[])
           }
           keyExtractor={(_, idx) => `${tab}-${idx}`}
@@ -958,7 +1068,7 @@ export default function GullyFeedScreen() {
           <View style={styles.commentSheet}>
             <View style={styles.commentHead}>
               <Text style={styles.commentTitle} numberOfLines={1}>
-                Props on "{commentDrop?.title}"
+                {`Props on "${commentDrop?.title ?? ''}"`}
               </Text>
               <Pressable onPress={() => setCommentDrop(null)} hitSlop={10}>
                 <Ionicons name="close" size={24} color={Colors.textBright} />
@@ -995,6 +1105,13 @@ export default function GullyFeedScreen() {
           </View>
         </View>
       </Modal>
+      <CityFilterModal
+        visible={cityFilterOpen}
+        selectedCity={selectedCity}
+        extraCities={extraCityNames}
+        onSelect={setSelectedCity}
+        onClose={() => setCityFilterOpen(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -1016,7 +1133,16 @@ const styles = StyleSheet.create({
   },
   brandTitle: { color: Colors.textBright, fontSize: 22, fontWeight: '900', letterSpacing: -0.3 },
   topActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  iconBtn: { padding: 4 },
+  iconBtn: { padding: 4, position: 'relative' },
+  msgDot: {
+    position: 'absolute',
+    right: 2,
+    top: 2,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Colors.primary,
+  },
   hostMiniBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1058,17 +1184,74 @@ const styles = StyleSheet.create({
     borderRadius: 99,
     marginTop: 6,
   },
-  cityStripWrap: { paddingVertical: 10 },
-  cityRow: { paddingHorizontal: 16, gap: 8 },
-  cityChip: {
+  filterBarRow: {
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  locationFilterBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     backgroundColor: Colors.surfaceElevated,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    flexShrink: 1,
+  },
+  locationFilterBtnActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  locationFilterText: {
+    color: Colors.textBright,
+    fontSize: 12,
+    fontWeight: '800',
+    flexShrink: 1,
+  },
+  locationFilterTextActive: { color: Colors.black },
+  scopePills: {
+    flexDirection: 'row',
+    backgroundColor: Colors.surface,
+    borderRadius: 999,
+    padding: 3,
+    gap: 3,
+    borderWidth: 1,
+    borderColor: Colors.borderSubtle,
+  },
+  scopeChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 999,
   },
-  cityChipActive: { backgroundColor: Colors.textBright },
-  cityText: { color: Colors.textSecondary, fontSize: 11, fontWeight: '700' },
-  cityTextActive: { color: Colors.black, fontWeight: '800' },
+  scopeChipActive: { backgroundColor: Colors.primary },
+  scopeChipText: { color: Colors.textSecondary, fontSize: 11, fontWeight: '700' },
+  scopeChipTextActive: { color: Colors.black, fontWeight: '900' },
+  emptyFeedBox: {
+    backgroundColor: Colors.surface,
+    borderRadius: 14,
+    padding: 16,
+    alignItems: 'center',
+    gap: 10,
+  },
+  emptyFeedText: {
+    color: Colors.textMuted,
+    fontSize: 12,
+    textAlign: 'center',
+    lineHeight: 18,
+  },
+  emptyFeedBtn: {
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  emptyFeedBtnText: { color: Colors.black, fontSize: 12, fontWeight: '900' },
   subFilterWrap: { marginBottom: 6 },
   subFilterRow: { paddingHorizontal: 16, gap: 8 },
   chip: {

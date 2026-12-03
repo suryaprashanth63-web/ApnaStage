@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Colors } from '@/theme/colors';
 
 export default function TabsLayout() {
-  const { unreadCount, profile, myArtist } = useAuth();
+  const { unreadCount, unreadInboxCount, profile, myArtist } = useAuth();
   const avatarUri = myArtist?.avatar_url || profile?.avatar_url || null;
   const insets = useSafeAreaInsets();
   const bottomPad = Math.max(insets.bottom, 10);
@@ -65,6 +65,13 @@ export default function TabsLayout() {
           name="bookings"
           options={{
             title: 'Activity',
+            tabBarBadge: unreadInboxCount > 0 ? unreadInboxCount : undefined,
+            tabBarBadgeStyle: {
+              backgroundColor: Colors.primary,
+              color: Colors.black,
+              fontSize: 10,
+              fontWeight: '900',
+            },
             tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
                 name={focused ? 'calendar' : 'calendar-outline'}

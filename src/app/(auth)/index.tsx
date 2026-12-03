@@ -22,12 +22,12 @@ import { UserRole } from '@/types/database';
 
 const CATEGORIES = ARTIST_CATEGORIES.filter((c) => c !== 'All');
 
-const ROLES: Array<{
+const ROLES: {
   key: UserRole;
   title: string;
   desc: string;
   icon: 'mic-outline' | 'ribbon-outline' | 'calendar-outline';
-}> = [
+}[] = [
   {
     key: 'artist',
     title: 'Artist / Beatboxer',

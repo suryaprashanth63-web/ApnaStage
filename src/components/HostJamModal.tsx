@@ -56,11 +56,12 @@ export function HostJamModal({
   const [venueName, setVenueName] = useState(initialVenue ?? '');
 
   React.useEffect(() => {
-    if (visible) {
+    if (!visible) return;
+    Promise.resolve().then(() => {
       if (initialVenue) setVenueName(initialVenue);
       if (initialNeighborhood) setNeighborhood(initialNeighborhood);
       if (defaultCity) setCity(defaultCity);
-    }
+    });
   }, [visible, initialVenue, initialNeighborhood, defaultCity]);
   const [skillLevel, setSkillLevel] = useState('All Levels');
   const [maxSpots, setMaxSpots] = useState('6');

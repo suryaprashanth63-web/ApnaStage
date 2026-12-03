@@ -18,9 +18,14 @@ import {
   BookingMessage,
   BookingStatus,
   ChanceType,
+  ChatThreadSummary,
+  CollabRequest,
+  CollabStatus,
+  CollabType,
   CoSign,
   Crew,
   CrewMember,
+  DirectMessage,
   DropComment,
   DropType,
   Jam,
@@ -36,6 +41,29 @@ import {
   UserRole,
   Venue,
 } from '@/types/database';
+
+const REMOVED_JAM_TYPES = new Set(['Acoustic Jam', 'Dance Circle']);
+const REMOVED_DROP_TYPES = new Set(['dance']);
+
+async function tryInsertNotification(payload: {
+  user_id: string;
+  booking_id?: string | null;
+  link_route?: string | null;
+  title: string;
+  body: string;
+}) {
+  try {
+    await supabase.from('notifications').insert({
+      user_id: payload.user_id,
+      booking_id: payload.booking_id ?? null,
+      link_route: payload.link_route ?? null,
+      title: payload.title,
+      body: payload.body,
+    });
+  } catch {
+    // Ignore transient notification RLS errors before v6 migration is applied
+  }
+}
 
 export async function fetchProfile(userId: string): Promise<Profile | null> {
   if (!isSupabaseConfigured) return null;
@@ -75,7 +103,9 @@ export async function fetchArtists(filters?: {
   let query = supabase
     .from('artists')
     .select('*')
-    .order('is_demo', { ascending: true })
+    .eq('is_demo', false)
+    .not('user_id', 'is', null)
+    .neq('category', 'Dancer')
     .order('rating', { ascending: false })
     .order('created_at', { ascending: false });
 
@@ -86,7 +116,11 @@ export async function fetchArtists(filters?: {
   const { data, error } = await query;
   if (error) throw error;
 
-  return filterLocalArtists((data ?? []) as Artist[], {
+  const realArtists = ((data ?? []) as Artist[]).filter(
+    (a) => !a.is_demo && Boolean(a.user_id) && a.category !== 'Dancer'
+  );
+
+  return filterLocalArtists(realArtists, {
     search: filters?.search,
     city: filters?.city,
   });
@@ -341,9 +375,13 @@ export async function fetchJams(filters?: {
   const { data, error } = await supabase
     .from('jams')
     .select('*')
+    .not('host_id', 'is', null)
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return filterLocalJams((data ?? []) as Jam[], filters);
+  const activeJams = ((data ?? []) as Jam[]).filter(
+    (j) => Boolean(j.host_id) && !REMOVED_JAM_TYPES.has(j.jam_type as string)
+  );
+  return filterLocalJams(activeJams, filters);
 }
 
 function filterLocalJams(
@@ -498,10 +536,13 @@ export async function fetchRawDrops(
   const { data, error } = await supabase
     .from('raw_drops')
     .select('*')
+    .not('user_id', 'is', null)
     .order('created_at', { ascending: false });
   if (error) throw error;
 
-  let list = (data ?? []) as RawDrop[];
+  let list = ((data ?? []) as RawDrop[]).filter(
+    (d) => Boolean(d.user_id) && !REMOVED_DROP_TYPES.has(d.drop_type as string)
+  );
   if (city && city !== 'All Cities') {
     list = list.filter((d) => d.city.toLowerCase() === city.toLowerCase());
   }
@@ -662,9 +703,10 @@ export async function fetchCrews(): Promise<Crew[]> {
   const { data, error } = await supabase
     .from('crews')
     .select('*')
+    .not('leader_id', 'is', null)
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data ?? []) as Crew[];
+  return ((data ?? []) as Crew[]).filter((c) => Boolean(c.leader_id));
 }
 
 export async function fetchMyCrewIds(userId: string): Promise<string[]> {
@@ -919,7 +961,7 @@ export async function fetchMyJourneyProgress(
     ((jamsRes as { count?: number | null }).count ?? 0) > 0;
   const coSignedDone = ((coSignsRes as { count?: number | null }).count ?? 0) > 0;
 
-  const apps = ((appsRes as { data?: Array<{ status: string; chance?: { chance_type?: string } | null }> | null }).data ?? []);
+  const apps = ((appsRes as { data?: { status: string; chance?: { chance_type?: string } | null }[] | null }).data ?? []);
   const hasStudioApp = apps.some(
     (a) => a.chance?.chance_type === 'Studio Session'
   );
@@ -1213,4 +1255,482 @@ export async function markAllNotificationsRead(userId: string): Promise<void> {
     .eq('user_id', userId)
     .eq('is_read', false);
   if (error) throw error;
+}
+
+
+// =============================================================================
+// INSTAGRAM-STYLE FOLLOW, ARTIST COLLABS & DIRECT MESSAGING
+// =============================================================================
+export interface FollowStats {
+  followersCount: number;
+  followingCount: number;
+  isFollowing: boolean;
+  followsYou: boolean;
+}
+
+export interface FollowPersonItem {
+  userId: string;
+  artistId: string | null;
+  name: string;
+  category: string | null;
+  city: string;
+  avatarUrl: string | null;
+}
+
+export async function fetchMyFollowingUserIds(userId: string): Promise<string[]> {
+  if (!isSupabaseConfigured || !userId) return [];
+  const { data, error } = await supabase
+    .from('artist_follows')
+    .select('following_user_id')
+    .eq('follower_id', userId);
+  if (error) return [];
+  return (data ?? []).map((r: { following_user_id: string }) => r.following_user_id);
+}
+
+export async function fetchFollowStats(
+  targetUserId: string | null,
+  currentUserId?: string | null
+): Promise<FollowStats> {
+  if (!isSupabaseConfigured || !targetUserId) {
+    return {
+      followersCount: 0,
+      followingCount: 0,
+      isFollowing: false,
+      followsYou: false,
+    };
+  }
+
+  const [followersRes, followingRes, meFollowRes, followsMeRes] = await Promise.all([
+    supabase
+      .from('artist_follows')
+      .select('follower_id', { count: 'exact', head: true })
+      .eq('following_user_id', targetUserId),
+    supabase
+      .from('artist_follows')
+      .select('following_user_id', { count: 'exact', head: true })
+      .eq('follower_id', targetUserId),
+    currentUserId && currentUserId !== targetUserId
+      ? supabase
+          .from('artist_follows')
+          .select('follower_id')
+          .eq('follower_id', currentUserId)
+          .eq('following_user_id', targetUserId)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+    currentUserId && currentUserId !== targetUserId
+      ? supabase
+          .from('artist_follows')
+          .select('follower_id')
+          .eq('follower_id', targetUserId)
+          .eq('following_user_id', currentUserId)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
+
+  return {
+    followersCount: followersRes.count ?? 0,
+    followingCount: followingRes.count ?? 0,
+    isFollowing: Boolean(meFollowRes.data),
+    followsYou: Boolean(followsMeRes.data),
+  };
+}
+
+export async function toggleArtistFollow(payload: {
+  artist: Artist;
+  followerId: string;
+  followerName: string;
+  currentlyFollowing: boolean;
+}): Promise<boolean> {
+  if (!payload.artist.user_id) {
+    throw new Error('This profile cannot be followed yet.');
+  }
+  if (payload.artist.user_id === payload.followerId) {
+    throw new Error('You cannot follow your own profile.');
+  }
+
+  if (payload.currentlyFollowing) {
+    const { error } = await supabase
+      .from('artist_follows')
+      .delete()
+      .eq('follower_id', payload.followerId)
+      .eq('following_user_id', payload.artist.user_id);
+    if (error) throw error;
+    return false;
+  }
+
+  const { error } = await supabase.from('artist_follows').insert({
+    follower_id: payload.followerId,
+    following_user_id: payload.artist.user_id,
+    following_artist_id: payload.artist.id,
+  });
+  if (error) throw error;
+
+  await tryInsertNotification({
+    user_id: payload.artist.user_id,
+    link_route: '/(tabs)/studio',
+    title: `${payload.followerName} started following you`,
+    body: `${payload.followerName} is now following your ApnaStage profile & drops.`,
+  });
+
+  return true;
+}
+
+async function resolveUserCards(userIds: string[]): Promise<FollowPersonItem[]> {
+  if (!isSupabaseConfigured || userIds.length === 0) return [];
+  const [profilesRes, artistsRes] = await Promise.all([
+    supabase.from('profiles').select('*').in('id', userIds),
+    supabase
+      .from('artists')
+      .select('*')
+      .in('user_id', userIds)
+      .eq('is_demo', false),
+  ]);
+
+  const profMap = new Map<string, Profile>();
+  for (const p of (profilesRes.data ?? []) as Profile[]) {
+    profMap.set(p.id, p);
+  }
+  const artistMap = new Map<string, Artist>();
+  for (const a of (artistsRes.data ?? []) as Artist[]) {
+    if (a.user_id) artistMap.set(a.user_id, a);
+  }
+
+  return userIds.map((uid) => {
+    const a = artistMap.get(uid);
+    const p = profMap.get(uid);
+    return {
+      userId: uid,
+      artistId: a?.id ?? null,
+      name: a?.stage_name ?? p?.full_name ?? 'ApnaStage Member',
+      category: a?.category ?? (p?.role === 'organizer' ? 'Organizer' : 'Artist'),
+      city: a?.city ?? p?.city ?? 'India',
+      avatarUrl: a?.avatar_url ?? p?.avatar_url ?? null,
+    };
+  });
+}
+
+export async function fetchFollowerProfiles(userId: string): Promise<FollowPersonItem[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('artist_follows')
+    .select('follower_id')
+    .eq('following_user_id', userId)
+    .order('created_at', { ascending: false });
+  if (error) return [];
+  const ids = (data ?? []).map((r: { follower_id: string }) => r.follower_id);
+  return resolveUserCards(ids);
+}
+
+export async function fetchFollowingProfiles(userId: string): Promise<FollowPersonItem[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('artist_follows')
+    .select('following_user_id')
+    .eq('follower_id', userId)
+    .order('created_at', { ascending: false });
+  if (error) return [];
+  const ids = (data ?? []).map((r: { following_user_id: string }) => r.following_user_id);
+  return resolveUserCards(ids);
+}
+
+export async function createCollabRequest(payload: {
+  senderUserId: string;
+  senderName: string;
+  senderArtistId: string | null;
+  recipientArtist: Artist;
+  collabType: CollabType;
+  projectTitle: string;
+  senderContribution: string;
+  splitTerms: string;
+  referenceUrl: string | null;
+  pitchNotes: string;
+}): Promise<CollabRequest> {
+  if (!isSupabaseConfigured) {
+    throw new Error('Connect Supabase first to send collab requests.');
+  }
+  if (!payload.recipientArtist.user_id) {
+    throw new Error('This artist cannot receive collab requests yet.');
+  }
+
+  const { data, error } = await supabase
+    .from('collab_requests')
+    .insert({
+      sender_user_id: payload.senderUserId,
+      sender_name: payload.senderName,
+      sender_artist_id: payload.senderArtistId,
+      recipient_user_id: payload.recipientArtist.user_id,
+      recipient_artist_id: payload.recipientArtist.id,
+      recipient_name: payload.recipientArtist.stage_name,
+      collab_type: payload.collabType,
+      project_title: payload.projectTitle,
+      sender_contribution: payload.senderContribution,
+      split_terms: payload.splitTerms,
+      reference_url: payload.referenceUrl,
+      pitch_notes: payload.pitchNotes,
+      status: 'pending',
+    })
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  const created = data as CollabRequest;
+
+  const dmSummary = [
+    `Collab Invite [${payload.collabType}]: ${payload.projectTitle}`,
+    `What I bring: ${payload.senderContribution}`,
+    `Terms: ${payload.splitTerms}`,
+    payload.pitchNotes ? `Notes: ${payload.pitchNotes}` : null,
+    payload.referenceUrl ? `Ref: ${payload.referenceUrl}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  await supabase.from('direct_messages').insert({
+    sender_id: payload.senderUserId,
+    recipient_id: payload.recipientArtist.user_id,
+    sender_name: payload.senderName,
+    recipient_name: payload.recipientArtist.stage_name,
+    body: dmSummary,
+    collab_id: created.id,
+  });
+
+  await tryInsertNotification({
+    user_id: payload.recipientArtist.user_id,
+    link_route: '/(tabs)/bookings',
+    title: `Collab Request from ${payload.senderName}`,
+    body: `${payload.collabType}: "${payload.projectTitle}" (${payload.splitTerms})`,
+  });
+
+  return created;
+}
+
+export async function fetchMyCollabs(userId: string): Promise<CollabRequest[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('collab_requests')
+    .select('*')
+    .or(`sender_user_id.eq.${userId},recipient_user_id.eq.${userId}`)
+    .order('updated_at', { ascending: false });
+  if (error) return [];
+  return (data ?? []) as CollabRequest[];
+}
+
+export async function fetchCollabsBetween(
+  myUserId: string,
+  otherUserId: string
+): Promise<CollabRequest[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('collab_requests')
+    .select('*')
+    .or(
+      `and(sender_user_id.eq.${myUserId},recipient_user_id.eq.${otherUserId}),and(sender_user_id.eq.${otherUserId},recipient_user_id.eq.${myUserId})`
+    )
+    .order('created_at', { ascending: false });
+  if (error) return [];
+  return (data ?? []) as CollabRequest[];
+}
+
+export async function updateCollabStatus(payload: {
+  collab: CollabRequest;
+  status: CollabStatus;
+  actorId: string;
+  actorName: string;
+}): Promise<CollabRequest> {
+  const { data, error } = await supabase
+    .from('collab_requests')
+    .update({ status: payload.status })
+    .eq('id', payload.collab.id)
+    .select('*')
+    .single();
+  if (error) throw error;
+
+  const updated = data as CollabRequest;
+  const otherUserId =
+    payload.actorId === payload.collab.sender_user_id
+      ? payload.collab.recipient_user_id
+      : payload.collab.sender_user_id;
+  const otherName =
+    payload.actorId === payload.collab.sender_user_id
+      ? payload.collab.recipient_name
+      : payload.collab.sender_name;
+
+  const statusMsg =
+    payload.status === 'accepted'
+      ? `Accepted your collab "${payload.collab.project_title}"! Let's lock in stems/schedule here.`
+      : payload.status === 'completed'
+      ? `Marked collab "${payload.collab.project_title}" as completed!`
+      : `Declined collab "${payload.collab.project_title}".`;
+
+  await supabase.from('direct_messages').insert({
+    sender_id: payload.actorId,
+    recipient_id: otherUserId,
+    sender_name: payload.actorName,
+    recipient_name: otherName,
+    body: statusMsg,
+    collab_id: payload.collab.id,
+  });
+
+  await tryInsertNotification({
+    user_id: otherUserId,
+    link_route: `/chat/${payload.actorId}`,
+    title: `Collab ${payload.status.toUpperCase()}: ${payload.collab.project_title}`,
+    body: `${payload.actorName} ${statusMsg.toLowerCase()}`,
+  });
+
+  return updated;
+}
+
+export async function fetchUserBasicInfo(userId: string): Promise<{
+  userId: string;
+  name: string;
+  artistId: string | null;
+  category: string | null;
+  city: string;
+  avatarUrl: string | null;
+} | null> {
+  const list = await resolveUserCards([userId]);
+  return list[0] ?? null;
+}
+
+export async function fetchDirectMessages(
+  myUserId: string,
+  otherUserId: string
+): Promise<DirectMessage[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('direct_messages')
+    .select('*')
+    .or(
+      `and(sender_id.eq.${myUserId},recipient_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},recipient_id.eq.${myUserId})`
+    )
+    .order('created_at', { ascending: true });
+  if (error) return [];
+  return (data ?? []) as DirectMessage[];
+}
+
+export async function sendDirectMessage(payload: {
+  senderId: string;
+  senderName: string;
+  recipientId: string;
+  recipientName: string;
+  body: string;
+  collabId?: string | null;
+}): Promise<DirectMessage> {
+  if (!isSupabaseConfigured) {
+    throw new Error('Connect Supabase first to send messages.');
+  }
+  const { data, error } = await supabase
+    .from('direct_messages')
+    .insert({
+      sender_id: payload.senderId,
+      sender_name: payload.senderName,
+      recipient_id: payload.recipientId,
+      recipient_name: payload.recipientName,
+      body: payload.body,
+      collab_id: payload.collabId ?? null,
+    })
+    .select('*')
+    .single();
+  if (error) throw error;
+
+  await tryInsertNotification({
+    user_id: payload.recipientId,
+    link_route: `/chat/${payload.senderId}`,
+    title: `Message from ${payload.senderName}`,
+    body: payload.body.slice(0, 120),
+  });
+
+  return data as DirectMessage;
+}
+
+export async function markDirectMessagesRead(
+  myUserId: string,
+  otherUserId: string
+): Promise<void> {
+  if (!isSupabaseConfigured) return;
+  try {
+    await supabase
+      .from('direct_messages')
+      .update({ is_read: true })
+      .eq('sender_id', otherUserId)
+      .eq('recipient_id', myUserId)
+      .eq('is_read', false);
+  } catch {
+    // ignore before v6 migration
+  }
+}
+
+export async function fetchChatThreads(myUserId: string): Promise<ChatThreadSummary[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase
+    .from('direct_messages')
+    .select('*')
+    .or(`sender_id.eq.${myUserId},recipient_id.eq.${myUserId}`)
+    .order('created_at', { ascending: false })
+    .limit(200);
+  if (error || !data) return [];
+
+  const threadMap = new Map<
+    string,
+    { lastMessage: string; lastTimestamp: string; unreadCount: number; fallbackName: string }
+  >();
+
+  for (const row of data as DirectMessage[]) {
+    const otherId = row.sender_id === myUserId ? row.recipient_id : row.sender_id;
+    const fallbackName = row.sender_id === myUserId ? row.recipient_name : row.sender_name;
+    const existing = threadMap.get(otherId);
+    const isUnread = row.recipient_id === myUserId && !row.is_read;
+
+    if (!existing) {
+      threadMap.set(otherId, {
+        lastMessage: row.body,
+        lastTimestamp: row.created_at,
+        unreadCount: isUnread ? 1 : 0,
+        fallbackName,
+      });
+    } else if (isUnread) {
+      existing.unreadCount += 1;
+    }
+  }
+
+  const otherIds = Array.from(threadMap.keys());
+  const cards = await resolveUserCards(otherIds);
+  const cardMap = new Map(cards.map((c) => [c.userId, c]));
+
+  return otherIds.map((otherId) => {
+    const info = threadMap.get(otherId)!;
+    const card = cardMap.get(otherId);
+    return {
+      otherUserId: otherId,
+      otherName: card?.name ?? info.fallbackName,
+      otherArtistId: card?.artistId ?? null,
+      otherCategory: card?.category ?? null,
+      otherAvatarUrl: card?.avatarUrl ?? null,
+      lastMessage: info.lastMessage,
+      lastTimestamp: info.lastTimestamp,
+      unreadCount: info.unreadCount,
+    };
+  });
+}
+
+export async function fetchUnreadInboxCount(userId: string): Promise<number> {
+  if (!isSupabaseConfigured || !userId) return 0;
+  try {
+    const [dmRes, collabRes] = await Promise.all([
+      supabase
+        .from('direct_messages')
+        .select('id', { count: 'exact', head: true })
+        .eq('recipient_id', userId)
+        .eq('is_read', false),
+      supabase
+        .from('collab_requests')
+        .select('id', { count: 'exact', head: true })
+        .eq('recipient_user_id', userId)
+        .eq('status', 'pending'),
+    ]);
+    return (dmRes.count ?? 0) + (collabRes.count ?? 0);
+  } catch {
+    return 0;
+  }
 }
